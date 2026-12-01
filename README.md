@@ -1,5 +1,7 @@
 # GLP-1 PKR Tool: model comparison (version 14.1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24728747.svg)](https://doi.org/10.5281/zenodo.24728747)
+
 > A research and educational tool. It sets three competing predictions of what happens to a psychotropic drug level when a patient loses weight on a GLP-1 receptor agonist side by side, so that they can be tested against measured levels. **It gives no dose recommendations.**
 
 **[Launch the tool](https://teopostolache.github.io/glp1-pkr-tool/)** · runs in the browser · nothing you enter leaves your device
@@ -76,9 +78,9 @@ The test passes when the page and the Python model agree within 0.25 percentage 
 
 ## Citation
 
-Postolache TT. *GLP-1 PKR Tool: model comparison* (version 14.1) [software]. 2026. https://github.com/teopostolache/glp1-pkr-tool
+Postolache TT. *GLP-1 PKR Tool: model comparison* (version 14.1) [software]. Zenodo; 2026. https://doi.org/10.5281/zenodo.24728747
 
-A manuscript describing the analysis is in preparation.
+The tool runs at https://teopostolache.github.io/glp1-pkr-tool/ and its code is at https://github.com/teopostolache/glp1-pkr-tool. A manuscript describing the analysis is in preparation.
 
 ## License
 

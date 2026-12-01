@@ -14,6 +14,7 @@ contact:
     affiliation: "University of Maryland School of Medicine"
     email: "tpostola@som.umaryland.edu"
 version: "14.1.0"
+doi: "10.5281/zenodo.24728747"
 date-released: "2026-12-01"
 license: "MIT"
 type: "software"
@@ -29,4 +30,4 @@ keywords:
   - psychiatry
 repository-code: "https://github.com/teopostolache/glp1-pkr-tool"
 url: "https://teopostolache.github.io/glp1-pkr-tool/"
-message: "If you use this tool, please cite the software. A manuscript describing the analysis is in preparation."
+message: "If you use this tool, please cite the software with its DOI. A manuscript describing the analysis is in preparation."
