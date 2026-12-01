@@ -1,141 +1,89 @@
-# GLP-1 PKR Clinical Decision Tool
+# GLP-1 PKR Tool: model comparison (version 14.1)
 
-> Interactive clinical decision support tool implementing the **GLP-1 PKR framework** — GLP-1 receptor agonist–induced pharmacokinetic recalibration of lipophilic psychotropic medications. Companion to the Translational Psychiatry manuscript (2026).
+> A research and educational tool. It sets three competing predictions of what happens to a psychotropic drug level when a patient loses weight on a GLP-1 receptor agonist side by side, so that they can be tested against measured levels. **It gives no dose recommendations.**
 
-**[▶ Launch the tool](https://teopostolache.github.io/glp1-pkr-tool/)** · No installation required · Works offline after first load · Compatible with all modern browsers
+**[Launch the tool](https://teopostolache.github.io/glp1-pkr-tool/)** · runs in the browser · nothing you enter leaves your device
 
 ---
 
-## What this tool does
+## Important change from earlier versions
 
-When a patient loses significant body weight on a GLP-1 receptor agonist (tirzepatide, semaglutide, liraglutide), the adipose and lean-tissue compartments that normally sequester lipophilic psychotropic medications contract. This raises plasma concentrations at unchanged prescribed dose — a silent, unintended dose escalation. We call this phenomenon **GLP-1–induced Pharmacokinetic Recalibration (GLP-1 PKR)**.
+Versions up to 2.9 (April 2026) computed an expected rise in steady-state concentration from the loss of fat and suggested dose targets. That calculation assumed that concentration is inversely proportional to volume of distribution. At steady state the average concentration equals dose rate ÷ clearance and does not depend on volume of distribution, so those dose targets do not follow. They have been withdrawn. **Do not use output from an earlier version to adjust a dose.**
 
-This tool estimates the expected percentage change in steady-state plasma concentration (%ΔCss) for:
+## What the tool shows
 
-- **31 psychotropic medications** across three redistribution risk tiers
-- **8 GLP-1 receptor agonist regimens** with DEXA-anchored body composition parameters
-- **0–35% cumulative body weight loss**
+For 30 psychotropics and each GLP-1 receptor agonist regimen, at an unchanged dose:
 
-It also displays:
-
-- **Per-drug QTc risk** (high / moderate / low, from CredibleMeds)
-- **D3-preferential status** (yes / no)
-- **TDM actionability** (five levels from AGNP 2017: strongly recommended / recommended / limited / provisional / not useful)
-- **Proactive TDM alerts** for high-risk drug + weight-loss combinations
-- Optional target dose in mg when the current daily dose is specified
-
-## How to use it
-
-1. **Select a psychotropic medication** — Tier 1, 2, or 3
-2. **Select the GLP-1 receptor agonist** and dose
-3. **Enter cumulative body weight loss.** Two input paths are supported:
-   - **Direct entry** — enter the percentage via slider or number field (0–35%)
-   - **Compute from absolute weights** — enter baseline and current weight in kg or lb; the tool computes the percentage automatically
-4. *(Optional)* Specify the current daily dose to receive a target dose estimate in mg
-
-The tool instantly displays:
-
-- **Total %ΔCss** (full-compartment model incorporating fat and lean mass correction)
-- **Fat-only %ΔCss** for comparison
-- **Lean correction** (difference between full and fat-only models)
-- **Drug property chips** — QTc risk, D3 status, TDM actionability
-- **Proactive TDM alert** when the drug + weight-loss combination warrants anticipatory concentration measurement
-- **TDM actionability banner** explaining what TDM can and cannot tell you for this specific drug
-- **Colour-coded action recommendation** with language calibrated to the drug's TDM category
-- **Target dose** when a current dose is entered, with nearest commercial strength
-
-## Scientific basis
-
-### The full-compartment pharmacokinetic model
-
-```
-%ΔCss = (1 / (1 − f_fat · %Δfat/100 − f_lean · %Δlean/100) − 1) × 100
-```
-
-where `f_fat` = adipose fraction of Vd, `f_lean` = 1 − f_fat, `%Δfat` = fat mass lost, `%Δlean` = lean mass lost (as % of lean body mass). LBM fraction = 0.50 (average of SURMOUNT-1 and STEP 1 DXA baselines).
-
-### DEXA-anchored body composition parameters
-
-| Agent | Fat factor | Lean fraction of WL | Source |
-|---|---|---|---|
-| Tirzepatide (all doses) | 1.59 | 25% | [Look et al. *Diabetes Obes Metab* 2025](https://doi.org/10.1111/dom.16275) |
-| Semaglutide 2.4 mg SC | 1.29 | ~38% | [Wilding/King et al. *J Endocr Soc* 2021;5(Suppl 1):A16–A17](https://doi.org/10.1210/jendso/bvab048.030) |
-| Liraglutide, oral semaglutide | 0.62–0.95 | ~38% | Estimated (no dedicated DEXA substudy) |
-
-### TDM actionability categories (AGNP 2017)
-
-| Category | Tool language | Drugs |
+| Analysis | Question it asks | Formula |
 |---|---|---|
-| **Strongly recommended** | "TDM is the definitive guide for dose adjustment; obtain serum concentration before changing dose where possible." | Clozapine, olanzapine, haloperidol, fluphenazine, chlorpromazine, amitriptyline, nortriptyline, lithium, valproate, carbamazepine, lamotrigine |
-| **Recommended** | "TDM is recommended to guide dose adjustment where available." | Aripiprazole, brexpiprazole, quetiapine, risperidone, paliperidone, ziprasidone, lurasidone, citalopram, escitalopram, paroxetine, venlafaxine |
-| **Limited** | "Clinical assessment should guide dose change — TDM is of limited value for this drug (broad orientation range only)." | Sertraline, fluoxetine, duloxetine |
-| **Provisional** | "Clinical assessment should guide dose change — no validated AGNP concentration target exists for this drug." | Cariprazine |
-| **Not useful** | "Clinical assessment (sedation, gait, cognition, dependence) guides dose change — TDM is not routinely useful for this drug." | Diazepam, clonazepam, alprazolam, lorazepam |
+| **A · body size** | What if clearance follows body size? | Baseline ÷ current body surface area (Mosteller), and by weight or BMI for comparison. The same for every drug. |
+| **B · lipophilicity hypothesis** | What if the level follows the volume lost from fat? | 1 ÷ (1 − share of the drug in fat × fraction of fat lost) − 1 |
+| **C · mass balance** | What if clearance is unchanged? | Average level unchanged; a small transient while weight is falling; predicted change in half-life, peak and trough from a model in which fat is a store that exchanges with blood |
 
-### Proactive TDM alerts
+For the selected drug the tool also draws the level over one dosing interval before and after weight loss (analysis C), with the difference between the two curves and a table of the values.
 
-The tool fires a **"⚑ Proactive TDM recommended"** banner — independent of the severity-driven action card — when anticipatory concentration measurement is clinically more informative than waiting for symptoms. Two layers:
+Measured levels before and during treatment can be entered. The tool then reports the exponent θ in *level ratio = (weight ratio)^θ*: 0 under mass balance, 0.5 if clearance follows surface area, 1 if it follows weight. Cases can be saved to a log and exported as CSV for analysis.
 
-- **Drug-specific rationales** (always fire, regardless of AGNP category):
-  - **Cariprazine** — DCAR active metabolite accumulates over weeks; track parent + DCAR from the patient's own baseline even without a validated AGNP target
-  - **Clozapine** — narrow therapeutic index + seizure risk above 600 ng/mL; add a visit-anchored measurement at ≥10% BW loss to the standard REMS monthly protocol
-  - **Lithium** — narrow TI with GLP-1 RA–related fluid/sodium balance changes that can independently alter lithium
-  - **Haloperidol** — established concentration–akathisia relationship plus TdP risk make proactive measurement more informative than reactive confirmation
+## Where the values come from
 
-- **Generic high-risk combinations** (fire only when TDM is actionable enough to inform dose):
-  - Tier 1 drug + ≥10% body weight loss
-  - Predicted %ΔCss ≥15%
+- **Volume of distribution, clearance, protein binding:** Lombardo, Berellini and Obach, *Drug Metab Dispos* 2018 (intravenous data for 1352 drugs), and current US prescribing information.
+- **Share of each drug in fat:** from the fat-to-plasma ratio. In order of preference: human studies of distribution volume in obese and lean adults (diazepam, alprazolam, lorazepam, carbamazepine); ratios measured in animals (chlorpromazine, haloperidol, valproate); and for the other drugs a rule from log P fitted to 85 compounds with measured ratios (Pearce et al., *J Pharmacokinet Pharmacodyn* 2017).
+- **Body composition during weight loss:** tirzepatide and semaglutide DXA substudies (SURMOUNT-1, STEP 1); other agents estimated.
+- **Body-size formulas:** Mosteller 1987; Janmahasatian 2005; Watson 1980; Bird 2003.
+- **Drug-level reference ranges:** AGNP consensus guidelines.
 
-## Clinical caveat
+The notes at the foot of the tool give every formula and source.
 
-This tool is a **clinical decision support aid**, not a replacement for clinical judgement. All estimates are model-derived and hypothesis-generating. No prospective pharmacokinetic validation data exist yet for GLP-1 RA–treated populations. This is an emerging area; guidelines are likely to evolve. See the companion manuscript for full limitations.
+## What it is not
 
-## Citation
+- None of the three models is validated against drug levels in patients treated with GLP-1 receptor agonists, and they disagree.
+- The share of a drug in fat is an estimate; for most drugs it rests on a rule accurate to about threefold.
+- Clearance is assumed unchanged in analysis C. It can change with weight loss.
+- **Do not change a dose on the basis of this output.** Examine the patient, and measure a drug level where a level is meaningful.
 
-If you use this tool in research, teaching, or clinical decision support, please cite the accompanying manuscript:
+## How the tool was made
 
-> [Author names]. GLP-1 Receptor Agonist–Induced Pharmacokinetic Recalibration of Lipophilic Psychotropic Medications: Framework, Algorithm, and Clinical Tool. *Translational Psychiatry* (in submission, 2026).
-
-Once the Zenodo DOI is minted, add:
-
-> [Author]. (2026). *GLP-1 PKR Clinical Decision Tool* (Version 2.9) [Software]. Zenodo. https://doi.org/10.5281/zenodo.XXXXXXX
+The clinical question, the hypothesis and the decisions are the authors'. A generative AI model (Claude, Anthropic) wrote the code, retrieved the drug values from published sources, ran the calculations and drew the charts under the direction of the first author, and pointed out the conflict between the original formula and mass balance. What has and has not been checked by people is stated in [`AI_USE.md`](AI_USE.md). Errors found and corrected are listed in [`ERRATA.md`](ERRATA.md).
 
 ## Files
 
-| File | Purpose |
+| File | Content |
 |---|---|
-| `index.html` | The interactive tool itself (single-file, no dependencies) |
-| `README.md` | This file |
+| `index.html` | The tool: one self-contained page, no dependencies |
+| `reference/model_v14.py`, `reference/fat_rule.json` | The same model in Python (needs NumPy and SciPy). `python3 model_v14.py` prints the results for the 30 drugs |
+| `docs/drug_values_with_sources.md` | Every drug value with its source |
+| `tests/` | Expected values from the Python model and a test that compares the page with them |
+| `AI_USE.md` | Who did what: people and AI; what has been checked |
+| `ERRATA.md` | Errors found and corrected |
+| `CITATION.cff` | Citation metadata |
 | `LICENSE` | MIT License |
-| `CITATION.cff` | Machine-readable citation metadata |
+
+## Reproducing the numbers
+
+```
+cd reference && python3 model_v14.py            # results for 30 drugs
+cd ../tests && python3 make_curves_expected.py  # reference curves
+cd .. && node tests/test_page.js                # compares the page with the Python model
+```
+
+The test passes when the page and the Python model agree within 0.25 percentage points for every drug (the page stores drug values rounded to three or four figures), and when the function that computes the curves agrees with Python to rounding error.
 
 ## Version history
 
-- **v2.9** (April 2026) — Graded TDM recommendations calibrated to the five AGNP categories; drug-specific proactive TDM alerts for cariprazine, clozapine, lithium, haloperidol; generic proactive alerts for Tier 1 + ≥10% BW and predicted %ΔCss ≥15%. Replaces binary "TDM must confirm" language.
-- **v2.8** — Fixed hidden bug: agent `<option>` values carried old pre-DEXA parameters (tirzepatide 1.622 → corrected 1.592; semaglutide 1.644 → corrected 1.287; lean fractions 0.13/0.27 → corrected 0.25/0.38). All calculations from v2.2 onward were affected by this bug.
-- **v2.7** — Unified fat/lean display below both inputs; visible "% BW" label; slider thumb sync on programmatic value change
-- **v2.6** — Optional weight-loss calculator: enter baseline and current weight in kg or lb, tool computes percentage
-- **v2.5** — TDM-aware dose confirmation logic; removed residual "If QTc drug…" conditional language
-- **v2.4** — TDM actionability per drug (AGNP 2017)
-- **v2.3** — Drug-specific QTc / D3 properties as chips; optional dose target calculation in mg
-- **v2.2** — DEXA-anchored fat conversion factors and lean fractions
-- **v2.1** — Lean fraction correction
-- **v2.0** — Added GLP-1 RA agent selector; full two-compartment formula with lean correction
-- **v1.0** — Fat-only model; single drug selector
+- **14.1** (December 2026): chart of the level over one dosing interval, before and after weight loss, for the selected drug; statement of how the tool was made; reference model, sourced drug values and tests added to the repository. The model and the drug values are unchanged from version 14.
+- **14** (18 November 2026): model comparison in place of a single estimate; body surface area; drug values from published tables and human studies; fat modelled as a store that exchanges with blood; doses per day; exponent θ for measured levels; exportable log. Dose targets withdrawn.
+- **2.9** (April 2026) and earlier: single estimate and dose targets from the fat-loss formula. Withdrawn; kept in the repository history only.
 
-## Development
+## Citation
 
-Single-file HTML application. No build step, no dependencies, no server requirement. Open `index.html` in any modern browser. All logic is plain JavaScript in the `<script>` block; CSS is embedded in the `<style>` block. To modify: edit `index.html` and commit.
+Postolache TT. *GLP-1 PKR Tool: model comparison* (version 14.1) [software]. 2026. https://github.com/teopostolache/glp1-pkr-tool
+
+A manuscript describing the analysis is in preparation.
 
 ## License
 
-[MIT License](LICENSE) — you may use, copy, modify, and distribute this tool freely with attribution.
+[MIT License](LICENSE)
 
 ## Author and contact
 
-Teodor T. Postolache, MD
-University of Maryland School of Medicine; Department of Psychiatry; Division of Biological Psychiatry; Mood and Anxiety Program
-
-## Acknowledgements
-
- The DEXA substudy data used to anchor body composition parameters are drawn from the SURMOUNT-1 (tirzepatide; Look et al. 2025) and STEP 1 (semaglutide; Wilding/King et al. 2021) trials. The AGNP 2017 Consensus Guidelines (Hiemke et al. *Pharmacopsychiatry* 2018) informed the TDM actionability categorisation. The CredibleMeds registry (crediblemeds.org) informed the QTc risk classification. All clinical observations reported in the companion manuscript are de-identified.
+Teodor T. Postolache, MD, University of Maryland School of Medicine.

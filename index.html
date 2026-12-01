@@ -3,802 +3,691 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GLP-1 PKR Clinical Decision Tool v2</title>
+<title>GLP-1 PKR Tool v14.1 — Model Comparison</title>
 <style>
   :root {
-    --blue:#1F4E79; --blue2:#2E5F8A; --blue3:#EBF0F8; --blue4:#D9E8F4;
+    --blue:#1F4E79; --blue2:#2E5F8A; --blue3:#EBF0F8;
     --green:#0F6E56; --green-bg:#E8F5E9;
     --amber:#854F0B; --amber-bg:#FFF8E1;
     --orange:#C05000; --orange-bg:#FFF3CD;
     --red:#A32D2D; --red-bg:#FCEBEB;
-    --gray:#444441; --gray-bg:#F8F7F4;
+    --gray-bg:#F8F7F4;
     --purple:#3C3489; --purple-bg:#EEEDFE;
     --teal:#0F6E56; --teal-bg:#E1F5EE;
-    --border:#DDDDDD; --text:#222; --text2:#555; --text3:#888;
+    --border:#DDDDDD; --text:#222; --text2:#555; --text3:#777;
     --bg:#FFFFFF; --card:#FAFAF8; --radius:8px;
+    --mA:#6B6B66; --mA1:#A9A79F; --mB:#1F4E79; --mB2:#7FA6CF; --mC:#0F6E56; --mO:#A32D2D; --cvB:#BF5A1C; --cvA:#00876A;
   }
   @media(prefers-color-scheme:dark){
     :root{
-      --blue:#85B7EB; --blue2:#A8C8F0; --blue3:#1A2A3A; --blue4:#1E3450;
+      --blue:#85B7EB; --blue2:#A8C8F0; --blue3:#1A2A3A;
       --green:#5DCAA5; --green-bg:#0A2E20;
       --amber:#EF9F27; --amber-bg:#2A1E00;
       --orange:#F5A623; --orange-bg:#2A1800;
       --red:#F09595; --red-bg:#2E0A0A;
-      --gray:#B4B2A9; --gray-bg:#222220;
+      --gray-bg:#222220;
       --purple:#AFA9EC; --purple-bg:#1A1840;
       --teal:#5DCAA5; --teal-bg:#0A2E20;
-      --border:#333330; --text:#E8E6E0; --text2:#A8A69E; --text3:#666660;
+      --border:#3A3A36; --text:#E8E6E0; --text2:#B0AEA6; --text3:#8A8880;
       --bg:#1A1A18; --card:#222220;
+      --mA:#B4B2A9; --mA1:#77756E; --mB:#85B7EB; --mB2:#4E7FB0; --mC:#5DCAA5; --mO:#F09595; --cvB:#C0742A; --cvA:#2F9E80;
     }
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;
        font-size:15px;color:var(--text);background:var(--bg);
-       max-width:780px;margin:0 auto;padding:16px 20px 60px}
-  h1{font-size:17px;font-weight:600;color:var(--blue);line-height:1.3;margin-bottom:3px}
-  h2{font-size:12px;font-weight:600;color:var(--blue2);text-transform:uppercase;
-     letter-spacing:.05em;margin:16px 0 6px}
-  .tagline{font-size:12px;color:var(--text3);margin-bottom:12px;font-style:italic}
-  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+       max-width:820px;margin:0 auto;padding:16px 20px 60px;line-height:1.45}
+  h1{font-size:19px;font-weight:600;color:var(--blue);line-height:1.3;margin-bottom:3px}
+  h2{font-size:12px;font-weight:700;color:var(--blue2);text-transform:uppercase;
+     letter-spacing:.05em;margin:18px 0 8px}
+  .tagline{font-size:13px;color:var(--text2);margin-bottom:10px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
   .pill{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px}
   .pill-blue{background:var(--blue3);color:var(--blue)}
   .pill-teal{background:var(--teal-bg);color:var(--teal)}
   .pill-v{background:var(--purple-bg);color:var(--purple)}
-  .sep{height:1px;background:var(--border);margin:14px 0}
-  label.lbl{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
-  select,input[type=number]{width:100%;height:40px;padding:0 12px;
+  .banner{background:var(--amber-bg);border:1px solid var(--amber);border-left:4px solid var(--amber);
+    border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text);margin:8px 0 4px}
+  .banner strong{color:var(--amber)}
+  .sep{height:1px;background:var(--border);margin:16px 0}
+  label.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--text2);margin:14px 0 5px}
+  label.lbl .opt{font-weight:400;color:var(--text3)}
+  select,input[type=number],input[type=text]{width:100%;height:40px;padding:0 12px;
     border:1px solid var(--border);border-radius:var(--radius);
     background:var(--bg);color:var(--text);font-size:14px;
     -webkit-appearance:none;appearance:none}
   select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
-  .row2{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center}
-  input[type=range]{width:100%;accent-color:var(--blue);cursor:pointer;margin-top:10px}
-  .sub-note{font-size:12px;color:var(--text3);margin-top:5px;line-height:1.5}
-  .agent-info{background:var(--blue3);border:1px solid var(--blue2);border-radius:var(--radius);
-    padding:10px 14px;margin:10px 0;font-size:12px;color:var(--blue);line-height:1.6;display:none}
-  .agent-info.show{display:block}
-  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
-  .g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:10px 0}
-  .card{border-radius:var(--radius);padding:12px 14px;border:1px solid var(--border);background:var(--card)}
-  .card.green{background:var(--green-bg);border-color:var(--green)}
-  .card.yellow{background:#FFFDE7;border-color:#C8A800}
-  .card.orange{background:var(--orange-bg);border-color:var(--orange)}
-  .card.red{background:var(--red-bg);border-color:var(--red)}
-  .card.gray{background:var(--gray-bg);border-color:var(--border)}
-  .card.teal{background:var(--teal-bg);border-color:var(--teal)}
-  .ct{font-size:11px;font-weight:600;margin-bottom:3px}
-  .ct.green{color:var(--green)}.ct.yellow{color:#9A8000}
-  .ct.orange{color:var(--orange)}.ct.red{color:var(--red)}
-  .ct.gray{color:var(--text2)}.ct.teal{color:var(--teal)}
-  .big{font-size:26px;font-weight:600;line-height:1;margin:4px 0}
-  .big.green{color:var(--green)}.big.yellow{color:#9A8000}
-  .big.orange{color:var(--orange)}.big.red{color:var(--red)}.big.gray{color:var(--text2)}
-  .sn{font-size:11px;color:var(--text3);margin-top:2px}
-  .delta-row{display:flex;align-items:center;gap:6px;margin-top:6px;
-    font-size:12px;color:var(--text3)}
-  .delta-plus{color:var(--orange);font-weight:600}
-  .action-card{border-radius:var(--radius);padding:12px 16px;border:1px solid;margin:8px 0}
-  .action-card h3{font-size:14px;font-weight:600;margin-bottom:6px}
-  .action-card p{font-size:13px;line-height:1.55;color:var(--text)}
-  ul.fl,ul.ri{list-style:none;padding:0;margin:4px 0}
-  ul.fl li,ul.ri li{display:flex;gap:10px;padding:7px 0;
-    border-bottom:1px solid var(--border);font-size:13px;line-height:1.45}
-  ul.fl li:last-child,ul.ri li:last-child{border-bottom:none}
-  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
-  .dg{background:var(--green)}.da{background:var(--orange)}
-  .dr{background:var(--red)}.dp{background:var(--purple)}
-  .badge{display:inline-block;font-size:11px;font-weight:600;
-    padding:3px 9px;border-radius:20px;margin:2px}
-  .b-dcar{background:var(--purple-bg);color:var(--purple)}
-  .b-d3{background:var(--teal-bg);color:var(--teal)}
-  .b-qtc{background:var(--red-bg);color:var(--red)}
-  .b-cyp{background:var(--amber-bg);color:var(--amber)}
-  .b-tdm{background:var(--blue3);color:var(--blue)}
-  .b-lag{background:var(--gray-bg);color:var(--gray)}
-  .placeholder{text-align:center;padding:28px 20px;color:var(--text3);font-size:14px}
-  .placeholder span{display:block;font-size:32px;margin-bottom:8px;opacity:.4}
-  .fn{font-size:11px;color:var(--text3);line-height:1.6;
-    margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
-  .donot{background:var(--red-bg);border:1px solid var(--red);
-    border-radius:var(--radius);padding:12px 16px;margin-top:8px}
-  .donot h4{font-size:12px;font-weight:700;color:var(--red);
-    margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+  .grid{display:grid;gap:10px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:1fr 1fr 1fr}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g5{grid-template-columns:90px 1fr 1fr 1fr 1fr}
+  @media(max-width:560px){ .g3,.g4,.g5{grid-template-columns:1fr 1fr} }
+  .fld span{display:block;font-size:11px;color:var(--text3);margin-bottom:3px}
+  .sub-note{font-size:12px;color:var(--text3);margin-top:6px}
+  .echo{font-size:13px;color:var(--text2);margin-top:8px}
+  .echo strong{color:var(--blue)}
+  details.box{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);
+    padding:0 14px;margin-top:12px}
+  details.box summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--blue2);padding:11px 0;list-style:none}
+  details.box summary::-webkit-details-marker{display:none}
+  details.box summary::before{content:'＋ ';color:var(--text3)}
+  details.box[open] summary::before{content:'－ '}
+  details.box .inner{padding:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0}
+  .chip{display:inline-block;font-size:10.5px;font-weight:600;padding:2px 9px;border-radius:20px;
+    border:1px solid var(--border);line-height:1.5;color:var(--text2);background:var(--card)}
+  .chip.t1{color:var(--red);border-color:var(--red);background:var(--red-bg)}
+  .chip.t2{color:var(--orange);border-color:var(--orange);background:var(--orange-bg)}
+  .chip.t3{color:var(--green);border-color:var(--green);background:var(--green-bg)}
+  .chip.q-high{color:var(--red);border-color:var(--red)}
+  .chip.q-moderate{color:var(--amber);border-color:var(--amber)}
+  .chip.d3{color:var(--purple);border-color:var(--purple);background:var(--purple-bg)}
+  .note{border-radius:var(--radius);padding:10px 14px;margin:10px 0;font-size:12.5px;
+    border:1px solid var(--border);background:var(--gray-bg);color:var(--text)}
+  .note.warn{background:var(--amber-bg);border-color:var(--amber)}
+  .models{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+  @media(max-width:680px){ .models{grid-template-columns:1fr} }
+  .mcard{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:12px 14px;
+    border-top:4px solid var(--mA)}
+  .mcard.b{border-top-color:var(--mB)} .mcard.c{border-top-color:var(--mC)}
+  .mcard .k{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text2)}
+  .mcard .nm{font-size:13.5px;font-weight:600;margin:2px 0 6px;color:var(--text)}
+  .mcard .big{font-size:28px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+  .mcard.a .big{color:var(--mA)} .mcard.b .big{color:var(--mB)} .mcard.c .big{color:var(--mC)}
+  .mcard .sm{font-size:12px;color:var(--text2);margin-top:6px}
+  .mcard .sm b{color:var(--text)}
+  .mcard code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--text2)}
+  .bars{margin:6px 0 2px}
+  .bar-row{display:grid;grid-template-columns:190px 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:12.5px}
+  @media(max-width:560px){ .bar-row{grid-template-columns:120px 1fr 56px} }
+  .bar-track{height:14px;background:var(--gray-bg);border:1px solid var(--border);border-radius:4px;position:relative;overflow:hidden}
+  .bar-fill{height:100%;border-radius:3px}
+  .bar-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  table.cmp th,table.cmp td{border-bottom:1px solid var(--border);padding:6px 6px;text-align:right;font-variant-numeric:tabular-nums}
+  table.cmp th:first-child,table.cmp td:first-child{text-align:left}
+  table.cmp th{font-size:11px;color:var(--text3);font-weight:600}
+  .tablewrap{overflow-x:auto}
+  ul.li{list-style:none;padding:0;margin:4px 0}
+  ul.li li{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+  ul.li li:last-child{border-bottom:none}
+  .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:6px;background:var(--text3)}
+  .dot.e{background:var(--green)} .dot.x{background:var(--orange)} .dot.m{background:var(--blue)} .dot.r{background:var(--red)} .dot.p{background:var(--purple)}
+  .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+    padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
+  .tag.e{background:var(--green-bg);color:var(--green)} .tag.x{background:var(--orange-bg);color:var(--orange)} .tag.m{background:var(--blue3);color:var(--blue)}
+  .donot{background:var(--red-bg);border:1px solid var(--red);border-radius:var(--radius);padding:12px 16px;margin-top:10px}
+  .donot h4{font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
   .donot ul{list-style:none;padding:0}
-  .donot ul li{font-size:12px;color:var(--red);padding:3px 0;line-height:1.4}
-  .donot ul li::before{content:'✗  '}
-  .formula-box{background:var(--blue3);border:1px solid var(--blue2);
-    border-radius:var(--radius);padding:10px 14px;margin:10px 0;
-    font-size:12px;color:var(--blue);line-height:1.7}
-  .formula-box code{font-family:monospace;font-size:12px;font-weight:600}
-  .citation{font-size:11px;color:var(--text3);text-align:center;
-    padding-top:20px;font-style:italic}
-  .warn-tag{display:inline-block;background:var(--orange-bg);color:var(--orange);
-    font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:6px}
-
-  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0 0}
-  .chip{display:inline-block;font-size:10.5px;font-weight:600;
-    padding:2px 9px;border-radius:20px;border:1px solid;line-height:1.5}
-  .chip-qtc-high{background:#FCEBEB;color:#A32D2D;border-color:#A32D2D}
-  .chip-qtc-moderate{background:#FFF3CD;color:#854F0B;border-color:#C09000}
-  .chip-qtc-low{background:#E8F5E9;color:#0F6E56;border-color:#0F6E56}
-  .chip-d3-yes{background:#EEEDFE;color:#3C3489;border-color:#3C3489}
-  .chip-d3-no{background:#F1EFE8;color:#5F5E5A;border-color:#B4B2A9}
-  @media(prefers-color-scheme:dark){
-    .chip-qtc-high{background:#3E0A0A;color:#F09595}
-    .chip-qtc-moderate{background:#3A2600;color:#EF9F27}
-    .chip-qtc-low{background:#0A2E20;color:#5DCAA5}
-    .chip-d3-yes{background:#1A1840;color:#AFA9EC}
-    .chip-d3-no{background:#222220;color:#B4B2A9}
-  }
-
-  .chip-tdm-strongly_recommended{background:#E8F5E9;color:#0F6E56;border-color:#0F6E56}
-  .chip-tdm-recommended{background:#E1F5EE;color:#0F6E56;border-color:#5DCAA5}
-  .chip-tdm-limited{background:#FFF8E1;color:#854F0B;border-color:#C09000}
-  .chip-tdm-provisional{background:#FFF3CD;color:#854F0B;border-color:#EF9F27}
-  .chip-tdm-not_useful{background:#F1EFE8;color:#5F5E5A;border-color:#B4B2A9}
-  @media(prefers-color-scheme:dark){
-    .chip-tdm-strongly_recommended{background:#0A2E20;color:#5DCAA5}
-    .chip-tdm-recommended{background:#0A2E20;color:#9FE1CB}
-    .chip-tdm-limited{background:#2A1E00;color:#EF9F27}
-    .chip-tdm-provisional{background:#3A2600;color:#FAC775}
-    .chip-tdm-not_useful{background:#222220;color:#B4B2A9}
-  }
-  .tdm-note{background:var(--amber-bg);border:1px solid var(--amber);
-    border-radius:var(--radius);padding:10px 14px;margin:10px 0;
-    font-size:12px;color:var(--amber);line-height:1.55}
-  .tdm-note.critical{background:var(--gray-bg);border-color:var(--text2);color:var(--text)}
-  .tdm-note strong{color:inherit}
-
-  .weight-helper{display:flex;align-items:center;gap:8px;margin-top:8px;
-    font-size:12px;color:var(--text3);flex-wrap:wrap}
-  .weight-helper-label{font-style:italic;white-space:nowrap}
-  .weight-helper select{width:auto;height:30px;font-size:12px;padding:0 22px 0 8px;
-    background-position:right 6px center}
-  .weight-helper input{width:86px;height:30px;font-size:12px;padding:0 8px}
-  .weight-helper-arrow{color:var(--text3);font-size:13px;font-weight:600}
-  @media(max-width:520px){
-    .weight-helper{gap:6px}
-    .weight-helper input{width:72px}
-    .weight-helper-label{flex-basis:100%;margin-bottom:2px}
-  }
-  .dose-row{display:none;margin-top:12px}
-  .dose-row.show{display:block}
-  .dose-row label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
-  .dose-target{background:var(--blue3);border:1px solid var(--blue2);
-    border-radius:var(--radius);padding:10px 14px;margin-top:8px;font-size:13px}
-  .dose-target strong{color:var(--blue);font-size:15px}
-
-  .proactive-alert{background:var(--blue3);border:1px solid var(--blue2);border-left:3px solid var(--blue);
-    border-radius:var(--radius);padding:10px 14px;margin:8px 0;
-    font-size:12.5px;color:var(--blue);line-height:1.55}
-  .proactive-alert strong{color:var(--blue);font-weight:600}
-  @media print{
-    body{padding:0;max-width:100%}
-    .no-print{display:none}
-  }
-  @media(max-width:520px){
-    .g3,.g4{grid-template-columns:1fr 1fr}
-    .g3 .card:last-child,.g4 .card:last-child{grid-column:1/-1}
-  }
+  .donot li{font-size:12.5px;color:var(--text);padding:3px 0}
+  .donot li::before{content:'✗  ';color:var(--red);font-weight:700}
+  .btn{display:inline-block;height:36px;padding:0 14px;border-radius:var(--radius);border:1px solid var(--blue2);
+    background:var(--blue3);color:var(--blue);font-size:13px;font-weight:600;cursor:pointer}
+  .btn.ghost{background:transparent;border-color:var(--border);color:var(--text2)}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .placeholder{text-align:center;padding:26px 20px;color:var(--text3);font-size:14px}
+  .fn{font-size:11.5px;color:var(--text3);margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}
+  .obs{border:1px solid var(--mO);border-radius:var(--radius);padding:10px 14px;margin:10px 0;font-size:13px}
+  .obs b{color:var(--mO)}
+  .curve{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:12px 14px;margin:10px 0}
+  .curve h3{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px}
+  .curve svg{display:block;max-width:100%;touch-action:pan-y}
+  .cv-keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:12px;color:var(--text2);margin:8px 0 2px}
+  .cv-key{display:inline-flex;align-items:center;gap:6px}
+  .cv-read{font-size:12px;color:var(--text2);min-height:18px;font-variant-numeric:tabular-nums;margin-bottom:2px}
+  .cv-read b{color:var(--text)}
+  .curve text{font-family:inherit;font-size:11px;fill:var(--text3)}
+  .curve text.lab{fill:var(--text);font-weight:600}
+  .curve details{margin-top:6px}
+  .curve details summary{cursor:pointer;font-size:12px;color:var(--blue2)}
+  details.box .inner p{font-size:12.5px;color:var(--text2);margin:0 0 8px}
+  details.box .inner p b{color:var(--text)}
+  @media print{ .no-print{display:none} body{max-width:100%;padding:0} details.box{break-inside:avoid} }
 </style>
 </head>
 <body>
 
-<h1>GLP-1 PKR Clinical Decision Tool</h1>
-<div class="tagline">GLP-1–Induced Pharmacokinetic Recalibration &nbsp;·&nbsp; v2.9 — graded TDM recommendations + drug-specific proactive alerts (cariprazine, clozapine, lithium, haloperidol) + generic high-risk combo alerts and lean fractions from primary DEXA citations</div>
+<h1>GLP-1 PKR Tool — Model Comparison</h1>
+<div class="tagline">Three ways to predict what happens to a psychotropic drug level when a patient loses weight on a GLP-1 receptor agonist — shown side by side so they can be tested against measured levels.</div>
 <div class="pills">
-  <span class="pill pill-blue">GLP-1 PKR Framework</span>
-  <span class="pill pill-teal">Lean mass corrected</span>
-  <span class="pill pill-v">Version 2.9 · April 2026</span>
+  <span class="pill pill-blue">A · body size (surface area; weight / BMI)</span>
+  <span class="pill pill-blue">B · lipophilicity hypothesis (fat-specific)</span>
+  <span class="pill pill-teal">C · mass balance (kinetic)</span>
+  <span class="pill pill-v">Version 14.1 · December 2026</span>
+</div>
+<div class="banner"><strong>Research and educational use.</strong> None of the three models is validated against drug levels in patients on GLP-1 receptor agonists, and they disagree. Do not change a dose on the basis of this output. Measure where a level is meaningful, and assess the patient.</div>
+
+<div class="btnrow no-print">
+  <span style="font-size:12px;color:var(--text3);align-self:center">Constructed examples (not real patients):</span>
+  <button class="btn ghost" onclick="loadEx(0)">Cariprazine + tirzepatide</button>
+  <button class="btn ghost" onclick="loadEx(1)">Sertraline + semaglutide</button>
+  <button class="btn ghost" onclick="loadEx(2)">Lithium + semaglutide</button>
+  <button class="btn ghost" onclick="loadEx(3)">Lurasidone + tirzepatide</button>
 </div>
 
 <div class="sep"></div>
 
-<!-- STEP 1: Drug -->
-<label class="lbl" for="dsel">1 &nbsp; Select psychotropic medication</label>
-<select id="dsel" onchange="updateDrugInfo();calc()">
-  <option value="">— select drug —</option>
-  <optgroup label="▲ TIER 1 — High redistribution risk (log P >3.5)">
-    <option value="Sertraline|1|0.525|">Sertraline</option>
-    <option value="Cariprazine (parent)|1|0.45|dcar,d3">Cariprazine ◆  (parent only; DCAR t½ 1–3 wk)</option>
-    <option value="Haloperidol|1|0.525|qtc">Haloperidol</option>
-    <option value="Chlorpromazine|1|0.525|qtc">Chlorpromazine</option>
-    <option value="Fluphenazine|1|0.525|">Fluphenazine</option>
-    <option value="Aripiprazole|1|0.45|d3,lag">Aripiprazole</option>
-    <option value="Brexpiprazole|1|0.45|d3">Brexpiprazole</option>
-    <option value="Lurasidone|1|0.35|">Lurasidone  †</option>
-    <option value="Fluoxetine|1|0.40|lag">Fluoxetine  (+ norfluoxetine lag)</option>
-    <option value="Paroxetine|1|0.45|">Paroxetine</option>
-    <option value="Amitriptyline|1|0.49|qtc">Amitriptyline</option>
-    <option value="Nortriptyline|1|0.465|qtc">Nortriptyline</option>
-    <option value="Citalopram|1|0.435|qtc">Citalopram</option>
-  </optgroup>
-  <optgroup label="◆ TIER 2 — Moderate risk (log P 2–3.5)">
-    <option value="Clozapine|2|0.30|cyp,tdm">Clozapine  ✦</option>
-    <option value="Olanzapine|2|0.265|cyp">Olanzapine  ✦</option>
-    <option value="Quetiapine|2|0.235|qtc">Quetiapine</option>
-    <option value="Venlafaxine|2|0.29|">Venlafaxine</option>
-    <option value="Escitalopram|2|0.265|qtc">Escitalopram</option>
-    <option value="Carbamazepine|2|0.20|">Carbamazepine</option>
-    <option value="Valproate|2|0.175|">Valproate</option>
-    <option value="Diazepam|2|0.235|">Diazepam</option>
-    <option value="Clonazepam|2|0.20|">Clonazepam</option>
-  </optgroup>
-  <optgroup label="● TIER 3 — Low risk (log P <2)">
-    <option value="Risperidone|3|0.085|">Risperidone</option>
-    <option value="Duloxetine|3|0.095|">Duloxetine  †</option>
-    <option value="Lamotrigine|3|0.095|">Lamotrigine</option>
-    <option value="Lithium|3|0.015|">Lithium</option>
-    <option value="Paliperidone|3|0.07|">Paliperidone</option>
-  </optgroup>
-</select>
-<div id="drug-chips" class="chips" style="display:none"></div>
+<label class="lbl" for="dsel">1 &nbsp; Psychotropic medication</label>
+<select id="dsel" onchange="onDrug()"></select>
+<div id="drug-chips" class="chips"></div>
+<div id="metab" class="note warn" style="display:none"></div>
 
-<div class="dose-row" id="dose-row">
-  <label for="dsdose">&nbsp;&nbsp; <em>Optional:</em> Current daily dose (for target dose calculation)</label>
-  <select id="dsdose" onchange="calc()">
-    <option value="">— skip (show % only) —</option>
-  </select>
+<label class="lbl" for="asel">2 &nbsp; GLP-1 receptor agonist (or comparison case)</label>
+<select id="asel" onchange="calc()"></select>
+<div id="agent-info" class="sub-note"></div>
+
+<label class="lbl">3 &nbsp; Body size before the GLP-1 RA and now</label>
+<div class="grid g5">
+  <div class="fld"><span>units</span><select id="wunit" onchange="calc()"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+  <div class="fld"><span>baseline weight</span><input type="number" id="w0" min="0" step="0.1" oninput="calc()"></div>
+  <div class="fld"><span>current weight</span><input type="number" id="w1" min="0" step="0.1" oninput="calc()"></div>
+  <div class="fld"><span>height (cm) — for surface area</span><input type="number" id="hcm" min="0" step="0.5" oninput="calc()"></div>
+  <div class="fld"><span>weeks between the two weights</span><input type="number" id="wk" min="1" step="1" value="52" oninput="calc()"></div>
+  <div class="fld" style="grid-column:span 2"><span>doses per day</span><select id="tausel" onchange="calc()"><option value="0">usual for the drug</option><option value="24">one</option><option value="12">two</option><option value="8">three</option></select></div>
 </div>
+<div class="grid g4" style="margin-top:10px">
+  <div class="fld"><span>sex <em>optional</em></span><select id="sex" onchange="calc()"><option value="">—</option><option value="F">female</option><option value="M">male</option></select></div>
+  <div class="fld"><span>age (years) <em>optional</em></span><input type="number" id="age" min="18" max="100" step="1" oninput="calc()"></div>
+</div>
+<div class="echo" id="echo"></div>
 
-
-<!-- STEP 2: Agent -->
-<br>
-<label class="lbl" for="asel" style="margin-top:12px">2 &nbsp; GLP-1 receptor agonist prescribed</label>
-<select id="asel" onchange="updateAgentInfo();calc()">
-  <option value="">— select agent —</option>
-  <optgroup label="Tirzepatide (GIP/GLP-1 dual agonist — lean-preserving)">
-    <option value="tirz15|1.592|0.25">Tirzepatide 15 mg  (Zepbound / Mounjaro)</option>
-    <option value="tirz10|1.55|0.25">Tirzepatide 10 mg</option>
-    <option value="tirz5|1.48|0.25">Tirzepatide 5 mg</option>
-  </optgroup>
-  <optgroup label="Semaglutide (GLP-1 agonist)">
-    <option value="sema24|1.287|0.38">Semaglutide 2.4 mg SC  (Wegovy)</option>
-    <option value="sema10|1.00|0.38">Semaglutide 1.0 mg SC  (Ozempic)</option>
-    <option value="sema05|1.00|0.40">Semaglutide 0.5 mg SC  (Ozempic)</option>
-    <option value="osema|0.95|0.38">Oral semaglutide 14 mg  (Rybelsus)</option>
-  </optgroup>
-  <optgroup label="Liraglutide (GLP-1 agonist)">
-    <option value="lira3|0.88|0.38">Liraglutide 3.0 mg  (Saxenda)</option>
-    <option value="lira12|0.62|0.38">Liraglutide 1.2–1.8 mg  (Victoza)</option>
-  </optgroup>
-</select>
-
-<div id="agent-info" class="agent-info"></div>
-
-<!-- STEP 3: Weight loss -->
-<label class="lbl" style="margin-top:12px" for="bwsl">3 &nbsp; Cumulative body weight loss since GLP-1 RA start  <span style="font-weight:400;color:var(--text3);font-size:11px">(as % of pre-treatment weight)</span></label>
-<div class="row2">
-  <input type="range" id="bwsl" min="0" max="35" step="0.5" value="0"
-         oninput="syncBW(this.value);calc()">
-  <div style="display:flex;align-items:center;gap:6px">
-    <input type="number" id="bwn" min="0" max="35" step="0.5" value="0" placeholder="%"
-           oninput="syncBW2(this.value);calc()" style="flex:1;min-width:0">
-    <span style="font-size:14px;font-weight:600;color:var(--text2);white-space:nowrap">%&nbsp;BW</span>
+<details class="box" id="box-comp">
+  <summary>Measured body composition (DXA or bioimpedance) — makes analysis B truly fat-specific</summary>
+  <div class="inner">
+    <div class="grid g2">
+      <div class="fld"><span>baseline fat mass (same units as weight)</span><input type="number" id="f0" min="0" step="0.1" oninput="calc()"></div>
+      <div class="fld"><span>current fat mass</span><input type="number" id="f1" min="0" step="0.1" oninput="calc()"></div>
+    </div>
+    <div class="sub-note">Leave empty to use the average split of weight loss into fat and lean tissue reported for the selected agent. Lean mass is taken as weight minus fat mass.</div>
   </div>
-</div>
+</details>
 
-<div class="weight-helper">
-  <span class="weight-helper-label">or compute from actual weights:</span>
-  <select id="wunit" onchange="calcWeightLoss()" aria-label="Weight units">
-    <option value="kg">kg</option>
-    <option value="lb">lb</option>
-  </select>
-  <input type="number" id="wbase" placeholder="baseline"
-         min="0" step="0.1" oninput="calcWeightLoss()" aria-label="Baseline weight">
-  <span class="weight-helper-arrow">→</span>
-  <input type="number" id="wnow"  placeholder="current"
-         min="0" step="0.1" oninput="calcWeightLoss()" aria-label="Current weight">
-</div>
-
-<div class="sub-note" style="margin-top:10px">
-  <strong id="bw-echo" style="color:var(--blue)">0.0% body weight lost</strong><span id="wabs-echo" style="color:var(--text3);font-size:11px"></span>
-  <div id="mass-line" style="margin-top:3px">
-    <span id="mass-detail" style="color:var(--text3);font-style:italic">Select a GLP-1 RA agent above to see expected fat and lean mass change</span>
+<details class="box" id="box-tdm">
+  <summary>Measured drug levels — test the models</summary>
+  <div class="inner">
+    <div class="grid g4">
+      <div class="fld"><span>baseline level</span><input type="number" id="c0" min="0" step="any" oninput="calc()"></div>
+      <div class="fld"><span>baseline dose (mg/day)</span><input type="number" id="d0" min="0" step="any" oninput="calc()"></div>
+      <div class="fld"><span>current level</span><input type="number" id="c1" min="0" step="any" oninput="calc()"></div>
+      <div class="fld"><span>current dose (mg/day)</span><input type="number" id="d1" min="0" step="any" oninput="calc()"></div>
+    </div>
+    <div class="sub-note">Same assay, same units, same sampling time after the dose (trough), steady state at both time points. The comparison uses the level divided by the dose.</div>
+    <div class="grid g2" style="margin-top:10px">
+      <div class="fld"><span>new symptom during weight loss</span>
+        <select id="sx">
+          <option value="">none recorded</option>
+          <option>akathisia — motor</option>
+          <option>akathisia — inner restlessness only</option>
+          <option>sedation / slowing</option>
+          <option>serotonergic activation / insomnia</option>
+          <option>tremor / toxicity signs</option>
+          <option>relapse or loss of effect</option>
+          <option>other</option>
+        </select></div>
+      <div class="fld"><span>tester note (no names or identifiers)</span><input type="text" id="note" maxlength="140"></div>
+    </div>
   </div>
-  <div id="lean-src" style="font-size:11px;color:var(--text3);margin-top:3px"></div>
-</div>
+</details>
 
 <div class="sep"></div>
-<div id="result">
-  <div class="placeholder"><span>⬡</span>Select drug, agent, and weight loss above</div>
-</div>
+<div id="result"><div class="placeholder">Select a drug and an agent, then enter the two weights.</div></div>
 
-<div class="donot no-print" id="donot-box" style="display:none">
+<div class="donot" id="donot" style="display:none">
   <h4>Do not</h4>
   <ul>
-    <li>Attribute new neuropsychiatric symptoms to the GLP-1 RA before obtaining TDM</li>
-    <li>Escalate antipsychotic dose for unconfirmed "anxiety" during fat-loss phase</li>
-    <li>Discontinue the GLP-1 RA as primary response to new psychiatric symptoms</li>
-    <li>Assume no dose change is needed because the prescription has not changed</li>
+    <li>Change a psychotropic dose from a model output alone — the models here disagree and none is validated</li>
+    <li>Stop the GLP-1 receptor agonist as the first response to a new neuropsychiatric symptom before reviewing the psychotropic regimen</li>
+    <li>Raise an antipsychotic dose for new "anxiety" during weight loss before screening for akathisia, including inner restlessness without movement</li>
+    <li>Assume nothing has changed because the prescription has not changed</li>
   </ul>
 </div>
 
+<div class="no-print" id="logbox" style="display:none">
+  <h2>Test log</h2>
+  <div class="sub-note">Each saved row holds the inputs, the body-size measures, the predictions and, when entered, the measured change. The downloaded file is laid out for the mediation script that accompanies this tool. Rows stay in this browser only. Do not enter names, dates of birth or record numbers.</div>
+  <div class="btnrow">
+    <button class="btn" onclick="saveRow()">Save this case to the log</button>
+    <button class="btn ghost" onclick="dlCSV()">Download log (CSV)</button>
+    <button class="btn ghost" onclick="clearLog()">Clear log</button>
+    <span id="logcount" style="font-size:12px;color:var(--text3);align-self:center"></span>
+  </div>
+</div>
+
+<details class="box" id="box-made">
+  <summary>How this tool was made — the work of people and of artificial intelligence</summary>
+  <div class="inner">
+    <p><b>People.</b> The clinical question, the hypothesis that loss of body fat during treatment with a GLP-1 receptor agonist could change the levels of psychotropic drugs, the choice of what to test and each decision to revise are the authors'. Colleagues in metabolic medicine proposed two of the tests shown here: setting the fat-specific prediction against measures of body size, and a mediation analysis of measured levels.</p>
+    <p><b>Artificial intelligence.</b> A generative AI model (Claude, Anthropic; several versions during 2026) wrote the code of this page, retrieved the drug values from the published tables and prescribing information listed below, ran the calculations and drew the charts, under the direction of the first author. During this work the AI model pointed out that the formula of the first versions (analysis B) conflicts with mass balance. After review the authors withdrew the dose targets of those versions and rebuilt the tool so that the competing analyses stand side by side and can be tested.</p>
+    <p><b>Checks, and what has not been checked.</b> The page is tested automatically against a second implementation of the same equations in Python for all 30 drugs; the code, the expected values and the test are in the repository. Each drug value is listed there with its source. As of this release a second person has not yet compared every value with its source, and a pharmacokineticist outside the group has not yet reviewed the kinetic argument. No patient data were used to build the tool, and its outputs have not been validated against measured drug levels.</p>
+    <p><b>Record.</b> The repository keeps every released version and a list of the errors found and corrected. The authors are responsible for the content.</p>
+  </div>
+</details>
+
+<div class="fn">
+  <b>A · body size.</b> By surface area: %ΔC = (baseline BSA ÷ current BSA − 1) × 100, with BSA = √(height in cm × weight in kg ÷ 3600) (Mosteller). Height is constant in an adult, so this equals √(baseline weight ÷ current weight) − 1 and is about half of the change by weight. By weight: %ΔC = (baseline weight ÷ current weight − 1) × 100, which equals baseline BMI ÷ current BMI − 1. Both are drug-independent. Between patients the two indices point in opposite directions with height: at the same weight a taller person has a lower BMI but a larger surface area, more body water and larger organs of clearance. Lean body weight (Janmahasatian), total body water (Watson) and extracellular fluid (Bird) are estimates from height, weight, sex and age, derived mostly in people without severe obesity. &nbsp;
+  <b>B · fat-specific (PKR hypothesis).</b> %ΔC = (1 ÷ (1 − f<sub>fat</sub>·Δfat) − 1) × 100, where f<sub>fat</sub> is the share of the drug in the body that sits in adipose tissue and Δfat the fraction of fat mass lost; the fat + lean variant subtracts (1 − f<sub>fat</sub>)·Δlean as well. Assumes concentration is inversely proportional to volume of distribution. f<sub>fat</sub> = K<sub>fat</sub> × adipose mass ÷ (K<sub>fat</sub> × adipose mass + volume outside fat). K<sub>fat</sub> is the fat-to-plasma concentration ratio. It comes, in order of preference, from human studies of distribution volume in obese and lean adults (diazepam, alprazolam, lorazepam, carbamazepine); from the unbound ratio measured in animals multiplied by the unbound fraction in plasma (chlorpromazine, haloperidol, valproate); or from log P by a rule fitted to 85 compounds with measured values: log<sub>10</sub> of the unbound ratio = −0.20 + 0.505 × log P − 0.171 × (pKa − 7.4, for bases above 7.4), accurate to about 3-fold. Volume outside fat is the published volume of distribution for a 70-kg adult minus K<sub>fat</sub> × 14.5 kg. Body before weight loss: 105 kg with 54 kg of adipose tissue, or the patient's own when fat mass is entered. &nbsp;
+  <b>C · mass balance.</b> With clearance unchanged, average steady-state concentration equals dose rate ÷ clearance and does not depend on volume of distribution; drug leaving shrinking tissue adds a transient %ΔC = (1 ÷ (1 − ΔV ÷ (k·T)) − 1) × 100, with ΔV the fractional volume lost, k = ln2 ÷ half-life and T the duration of weight loss. Half-life, peak and trough come from a model in which fat is a store that exchanges with blood: gut → body without fat ⇄ fat, with blood flow to fat of 1.2 L/h per kg, clearance from the body without fat, absorption set to reproduce the label time to peak, and a dose every 8, 12 or 24 hours as usual for the drug or as selected. Steady state is solved exactly. Clearance is set so that the model reproduces the label half-life in a 70-kg adult and is held constant. &nbsp;
+  Fat and lean estimates when not measured: tirzepatide fat factor 1.59 and lean share of weight loss 25% (SURMOUNT-1 DXA substudy); semaglutide 2.4 mg fat factor 1.29 and lean share about 38% (STEP 1 DXA substudy); other agents estimated. Lean mass taken as 50% of baseline weight. f<sub>fat</sub> is an estimate, not a measurement; its range reflects the 4-fold uncertainty of the partition rule (2-fold where partition was measured in animals, 1.5-fold where it comes from human studies). Protein binding, volume of distribution and clearance are from the intravenous dataset of Lombardo et al. for 20 drugs and from current US labels, the EU product information (cariprazine) and published tables for the others; half-lives are label values, or the AGNP table where the label gives none; log P is the median of the published experimental value, the EPA CompTox value and the value tabulated by Lombardo et al. Still unverified: log P and pKa of lurasidone and pKa of cariprazine. QTc class after CredibleMeds; drug-level usefulness after the AGNP consensus (2026 update for 19 drugs, read through an open registry; 2017 edition for the rest). &nbsp;
+  <b>Sources of drug values:</b> Lombardo, Berellini and Obach, Drug Metab Dispos 2018 (intravenous pharmacokinetics of 1352 drugs); US prescribing information read through openFDA, November 2026; EPA CompTox Chemicals Dashboard; Pearce et al., J Pharmacokinet Pharmacodyn 2017 (measured tissue partition, compiled); Rodgers and Rowland, J Pharm Sci 2005 and 2006; Davies and Morris, Pharm Res 1993 (blood flow to fat); Abernethy et al., J Clin Pharmacol 1983, J Lab Clin Med 1983 and Clin Pharmacokinet 1984, and Caraco et al., Clin Pharmacol Ther 1992 and Ann Pharmacother 1995 (distribution volume in obese and lean adults); DeVane, J Clin Psychiatry 1998; Hiemke et al., Pharmacopsychiatry 2011. &nbsp;
+  <b>Measured data cited:</b> Wallerstedt, Nylén and Axelsson, Eur J Clin Pharmacol 2021 (bariatric series); Kvitne et al., Br J Clin Pharmacol 2022 and Clin Pharmacol Ther 2024 (COCKTAIL study of enzyme activity during weight loss); Siskind et al., Lancet Psychiatry 2025 (COaST); Diaz, Josiassen and de Leon, J Clin Psychopharmacol 2018; Al-Soleiti et al. 2025, Burson and Leung 2026, Patel et al. 2026 (lithium); Alomar et al., American Epilepsy Society 2025 abstract (lamotrigine); Chagnac et al., J Am Soc Nephrol 2003 (filtration rate). <b>Body-size formulas:</b> Mosteller, N Engl J Med 1987; Janmahasatian et al., Clin Pharmacokinet 2005; Watson et al., Am J Clin Nutr 1980; Bird et al., J Nucl Med 2003.
+  <br><br>GLP-1 PKR Framework · Postolache et al., in preparation · v14.1 adds the chart of the level over one dosing interval and the statement of how the tool was made; the model and the drug values are those of v14 · v14 derives the share of each drug in fat from human obesity studies where they exist and otherwise from log P through measured fat partition, takes drug values from published tables, replaces the one-compartment bound on peaks and troughs with a model in which fat exchanges with blood, and lets the number of doses per day be chosen. v13 restored the lipophilicity-based fat share as the first form of analysis B, shows log P for each drug, and reports the exponent θ of any measured change (level ratio = weight ratio to the power θ; 0 no change, 0.5 surface area, 1 weight or BMI, above 1 fat-specific). v12 added body surface area (Mosteller) to analysis A, estimates of lean weight and body water, comparison cases without a GLP-1 RA, and a log ready for mediation analysis. v11 replaced the single estimate and dose targets of v9–v10 with a comparison of competing models.
+</div>
+
 <script>
-// ── constants ──────────────────────────────────────────────────────────────
-const LBM_FRAC = 0.50; // lean body mass as fraction of total BW (avg SURMOUNT-1 (0.496) and STEP-1 DXA (0.539) baselines; Look et al. 2025, King/Wilding et al. 2021)
-
-const AGENT_DATA = {
-  tirz15:{ name:'Tirzepatide 15 mg', fatF:1.592, leanF:0.25, src:'Look et al. Diabetes Obes Metab 2025 (SURMOUNT-1 DEXA)',
-    note:'GIP/GLP-1 dual agonist. Of total weight lost, ~75% fat and ~25% lean mass (Look M et al., doi:10.1111/dom.16275). Fastest fat-loss trajectory (~0.9–1.1% fat mass/week at peak). Fat anchor: −33.9% fat at −21.3% BW (pooled doses). Lean preservation significantly better than GLP-1–only agents.' },
-  tirz10:{ name:'Tirzepatide 10 mg', fatF:1.55,  leanF:0.25, src:'Estimated from SURMOUNT-1 dose-response (Look et al. 2025)',
-    note:'GIP/GLP-1 dual agonist. Lean fraction assumed ~25% consistent with pooled SURMOUNT-1 data (Look et al. showed consistent proportions across doses: 5mg=25%, 10mg=28%, 15mg=25%). Slightly less total fat loss than 15 mg.' },
-  tirz5:{ name:'Tirzepatide 5 mg',  fatF:1.48,  leanF:0.25, src:'Estimated from SURMOUNT-1 dose-response (Look et al. 2025)',
-    note:'GIP/GLP-1 dual agonist. Lean fraction ~25% consistent with SURMOUNT-1 pooled data. Least total fat loss of tirzepatide doses; lean preservation effect maintained via GIP mechanism.' },
-  sema24:{ name:'Semaglutide 2.4 mg SC', fatF:1.287, leanF:0.38, src:'STEP 1 DXA substudy (Wilding et al. NEJM 2021)',
-    note:'GLP-1 agonist only. No GIP component. Of total WL, ~40% is lean soft tissue and ~60% fat (STEP 1 DXA: 6.9 kg lean, 10.4 kg fat; see Gallagher et al. and Jensterle et al.). Fat anchor: −19.3% fat at −15.0% BW (King/Wilding et al. J Endocr Soc 2021, n=95). Lean correction adds ~10 percentage points to ΔCss vs fat-only model — substantially more than tirzepatide.' },
-  sema10:{ name:'Semaglutide 1.0 mg SC', fatF:1.00,  leanF:0.38, src:'Estimated (no obesity DEXA anchor; lean fraction assumed ~40% per GLP-1–only mechanism)',
-    note:'No dedicated obesity DEXA substudy at this dose. Fat conversion estimated. Lean fraction assumed same as 2.4 mg (no GIP). Total weight loss substantially less than Wegovy dosing.' },
-  sema05:{ name:'Semaglutide 0.5 mg SC', fatF:1.00,  leanF:0.40, src:'Estimated (lean fraction assumed ~40% per GLP-1–only mechanism)',
-    note:'Diabetes-dose semaglutide. Modest weight loss; redistribution risk remains calculable but generally lower tier-action thresholds.' },
-  osema:{ name:'Oral semaglutide 14 mg', fatF:0.95,  leanF:0.38, src:'Estimated (PIONEER trials; no DEXA; lean fraction assumed ~40% per GLP-1–only mechanism)',
-    note:'Lower bioavailability than SC semaglutide. Total WL ~4–5% in PIONEER 1. Fat conversion estimated. Lean fraction assumed same as SC formulation.' },
-  lira3:{ name:'Liraglutide 3.0 mg', fatF:0.88, leanF:0.38, src:'Estimated (SCALE trials; no DEXA substudy; lean fraction assumed ~40% per GLP-1–only mechanism)',
-    note:'GLP-1 agonist only. Mean WL ~8% in SCALE Obesity. No DEXA substudy for fat/lean partition; lean fraction assumed ~27% (consistent with GLP-1-only mechanism). Redistribution risk lower than semaglutide and tirzepatide at typical weight loss.' },
-  lira12:{ name:'Liraglutide 1.2–1.8 mg', fatF:0.62, leanF:0.38, src:'Estimated (lean fraction assumed ~40% per GLP-1–only mechanism; no DEXA data)',
-    note:'Diabetes-dose liraglutide. Modest weight loss (~2–4%). Low redistribution risk at typical WL, but generic availability and use in lower-resourced settings makes baseline TDM important.' },
+// ───────── data ─────────
+const LBM_FRAC = 0.50;
+const AGENTS = [
+  {g:'Tirzepatide (GIP/GLP-1)', k:'tirz15', n:'Tirzepatide 15 mg (Zepbound / Mounjaro)', fatF:1.592, leanF:0.25, src:'SURMOUNT-1 DXA substudy (Look et al. 2025)'},
+  {g:'Tirzepatide (GIP/GLP-1)', k:'tirz10', n:'Tirzepatide 10 mg', fatF:1.55, leanF:0.25, src:'estimated from SURMOUNT-1'},
+  {g:'Tirzepatide (GIP/GLP-1)', k:'tirz5',  n:'Tirzepatide 5 mg',  fatF:1.48, leanF:0.25, src:'estimated from SURMOUNT-1'},
+  {g:'Semaglutide', k:'sema24', n:'Semaglutide 2.4 mg SC (Wegovy)', fatF:1.287, leanF:0.38, src:'STEP 1 DXA substudy (Wilding et al. 2021)'},
+  {g:'Semaglutide', k:'sema10', n:'Semaglutide 1.0 mg SC (Ozempic)', fatF:1.00, leanF:0.38, src:'estimated; no body-composition substudy at this dose'},
+  {g:'Semaglutide', k:'sema05', n:'Semaglutide 0.5 mg SC (Ozempic)', fatF:1.00, leanF:0.40, src:'estimated'},
+  {g:'Semaglutide', k:'osema',  n:'Oral semaglutide (Rybelsus)', fatF:0.95, leanF:0.38, src:'estimated'},
+  {g:'Liraglutide', k:'lira3',  n:'Liraglutide 3.0 mg (Saxenda)', fatF:0.88, leanF:0.38, src:'estimated'},
+  {g:'Liraglutide', k:'lira12', n:'Liraglutide 1.2–1.8 mg (Victoza)', fatF:0.62, leanF:0.38, src:'estimated'},
+  {g:'Comparison', k:'none', n:'No GLP-1 RA — comparison case', fatF:1.50, leanF:0.25, src:'generic estimate (about one quarter of weight change is lean tissue)'},
+];
+// tier: lipophilicity tier (1: log P > 3.5; 2: 2.0–3.5; 3: < 2.0); f: share of body drug in adipose tissue before weight loss (105-kg adult, 54 kg adipose), fr: its range;
+// kf: fat-to-plasma concentration ratio (ks: its source); vn: volume outside fat in a 70-kg adult, L; cl: clearance, L/h; ka: absorption rate, per h; tau: usual dosing interval, h; tm: label time to peak, h; fl: share assigned in v8 (kept for the record)
+// th: label half-life in hours of the moiety that is measured
+const DRUGS = [
+  {n:'Sertraline', tier:1, f:0.06, fr:[0.01,0.20], fl:0.525, lp:5.0, th:26, kf:1.73, ks:'from log P', vn:1725.0, cl:46.68, ka:0.4934, tau:24, tm:6, qtc:'low', d3:0, tdm:'recommended', r:['cyp2c19'],
+   ev:'Bariatric series (85 patients, 18 drugs): dose-adjusted sertraline was 51% lower at about one year, and the pre-operative low-calorie diet alone accounted for the fall.'},
+  {n:'Cariprazine', tier:1, f:0.11, fr:[0.03,0.37], fl:0.45, lp:3.9, th:336, kf:1.95, ks:'from log P', vn:888.7, cl:1.892, ka:1.127, tau:24, tm:4, qtc:'low', d3:1, tdm:'provisional', r:['cyp3a','long'],
+   m:'Cariprazine acts largely through didesmethyl-cariprazine (DDCAR), half-life about 1–3 weeks. A dose change takes 4 or more weeks to show fully; a parent-only assay misses most of the active exposure.'},
+  {n:'Haloperidol', tier:1, f:0.35, fr:[0.20,0.56], fl:0.525, lp:4.3, th:24, kf:9.74, ks:'measured in rabbit', vn:1049.0, cl:35.61, ka:0.5651, tau:12, tm:4, qtc:'high', d3:0, tdm:'strongly_recommended', r:['cyp3a']},
+  {n:'Chlorpromazine', tier:1, f:0.79, fr:[0.56,0.96], fl:0.525, lp:5.4, th:22, kf:23.0, ks:'measured in rabbit', vn:367.1, cl:37.85, ka:0.395, tau:12, tm:3, qtc:'high', d3:0, tdm:'recommended', r:[]},
+  {n:'Fluphenazine', tier:1, f:0.58, fr:[0.21,0.97], fl:0.525, lp:4.4, th:16, kf:3.51, ks:'from log P', vn:152.1, cl:9.113, ka:0.7569, tau:12, tm:2, qtc:'moderate', d3:0, tdm:'strongly_recommended', r:[]},
+  {n:'Aripiprazole', tier:1, f:0.33, fr:[0.10,0.76], fl:0.45, lp:5.2, th:75, kf:2.53, ks:'from log P', vn:306.3, cl:3.177, ka:0.6819, tau:24, tm:4, qtc:'low', d3:1, tdm:'recommended', r:['cyp3a','long'],
+   m:'Active metabolite dehydro-aripiprazole, half-life about 94 hours. Reference ranges apply to parent plus metabolite.'},
+  {n:'Brexpiprazole', tier:1, f:0.15, fr:[0.04,0.47], fl:0.45, lp:5.0, th:91, kf:0.32, ks:'from log P', vn:104.6, cl:0.8318, ka:1.277, tau:24, tm:4, qtc:'low', d3:1, tdm:'provisional', r:['cyp3a','long']},
+  {n:'Lurasidone', tier:1, f:0.22, fr:[0.06,0.61], fl:0.35, lp:5.6, th:18, kf:3.91, ks:'from log P', vn:804.2, cl:33.47, ka:1.435, tau:24, tm:2, qtc:'low', d3:0, tdm:'provisional', r:['food','cyp3a'],
+   ev:'One case report of nausea after each lurasidone dose once semaglutide was started; no level was measured.'},
+  {n:'Fluoxetine', tier:1, f:0.05, fr:[0.01,0.18], fl:0.4, lp:4.0, th:240, kf:1.49, ks:'from log P', vn:1728.0, cl:5.054, ka:0.7648, tau:24, tm:7, qtc:'low', d3:0, tdm:'limited', r:['long'],
+   m:'Active metabolite norfluoxetine, half-life about 7–15 days. Changes in exposure take 4–6 weeks to settle.'},
+  {n:'Paroxetine', tier:1, f:0.05, fr:[0.01,0.20], fl:0.45, lp:3.8, th:21, kf:1.2, ks:'from log P', vn:1243.0, cl:41.61, ka:0.5901, tau:24, tm:5, qtc:'low', d3:0, tdm:'recommended', r:[]},
+  {n:'Amitriptyline', tier:1, f:0.39, fr:[0.12,0.84], fl:0.49, lp:4.9, th:19, kf:5.7, ks:'from log P', vn:526.4, cl:22.85, ka:0.4735, tau:24, tm:4, qtc:'high', d3:0, tdm:'strongly_recommended', r:['cyp2c19']},
+  {n:'Nortriptyline', tier:1, f:0.15, fr:[0.04,0.47], fl:0.465, lp:4.5, th:30, kf:4.6, ks:'from log P', vn:1473.0, cl:35.73, ka:0.3082, tau:24, tm:8, qtc:'moderate', d3:0, tdm:'strongly_recommended', r:[]},
+  {n:'Citalopram', tier:2, f:0.18, fr:[0.05,0.53], fl:0.435, lp:3.5, th:35, kf:2.99, ks:'from log P', vn:796.6, cl:16.68, ka:0.7372, tau:24, tm:4, qtc:'high', d3:0, tdm:'strongly_recommended', r:['cyp2c19'],
+   ev:'Bariatric series: dose-adjusted citalopram was 19% lower at about one year.'},
+  {n:'Clozapine', tier:2, f:0.48, fr:[0.16,0.93], fl:0.3, lp:3.2, th:12, kf:1.44, ks:'from log P', vn:91.14, cl:6.559, ka:0.7879, tau:12, tm:2.5, qtc:'moderate', d3:0, tdm:'strongly_recommended', r:['smoke'],
+   ev:'Randomised trial of semaglutide in clozapine-treated patients (COaST): clozapine and norclozapine levels did not differ from placebo at 13.5% weight loss (as reported in summaries of the trial). In a separate trial dataset each kilogram gained raised clozapine by 1.4%, so weight loss may lower the level; the risk to watch may be loss of effect.'},
+  {n:'Olanzapine', tier:2, f:0.08, fr:[0.02,0.28], fl:0.265, lp:3.0, th:30, kf:1.44, ks:'from log P', vn:980.1, cl:23.14, ka:0.5223, tau:24, tm:6, qtc:'moderate', d3:0, tdm:'strongly_recommended', r:['smoke','ugt']},
+  {n:'Quetiapine', tier:2, f:0.20, fr:[0.05,0.56], fl:0.235, lp:2.8, th:6, kf:2.73, ks:'from log P', vn:660.4, cl:82.49, ka:1.579, tau:12, tm:1.5, qtc:'moderate', d3:0, tdm:'recommended', r:['cyp3a'],
+   ev:'Bariatric series: quetiapine fell during the pre-operative low-calorie diet.'},
+  {n:'Ziprasidone', tier:1, f:0.05, fr:[0.01,0.19], fl:0.2, lp:3.8, th:7, kf:0.0627, ks:'from log P', vn:69.09, cl:6.932, ka:0.1907, tau:12, tm:7, qtc:'high', d3:0, tdm:'recommended', r:['food'],
+   ev:'One case report: a raised ziprasidone level with worsening psychosis after semaglutide, improving when semaglutide was reduced.'},
+  {n:'Venlafaxine', tier:2, f:0.73, fr:[0.30,0.98], fl:0.29, lp:3.1, th:11, kf:8.6, ks:'from log P', vn:183.3, cl:25.84, ka:0.1208, tau:24, tm:5.5, qtc:'moderate', d3:0, tdm:'recommended', r:[],
+   m:'Active metabolite O-desmethylvenlafaxine. Reference ranges apply to parent plus metabolite.'},
+  {n:'Escitalopram', tier:2, f:0.34, fr:[0.10,0.78], fl:0.265, lp:3.5, th:30, kf:6.58, ks:'from log P', vn:744.6, cl:19.73, ka:0.4282, tau:24, tm:5, qtc:'moderate', d3:0, tdm:'recommended', r:['cyp2c19']},
+  {n:'Carbamazepine', tier:2, f:0.47, fr:[0.35,0.60], fl:0.2, lp:2.5, th:15, kf:0.83, ks:'measured in obese and lean adults', vn:55.17, cl:3.124, ka:0.6237, tau:12, tm:4.5, qtc:'low', d3:0, tdm:'recommended', r:['cyp3a']},
+  {n:'Valproate', tier:2, f:0.43, fr:[0.26,0.65], fl:0.175, lp:2.8, th:12, kf:0.107, ks:'measured in rat, rabbit', vn:8.248, cl:0.5665, ka:0.7543, tau:12, tm:4, qtc:'low', d3:0, tdm:'strongly_recommended', r:['ugt']},
+  {n:'Diazepam', tier:2, f:0.97, fr:[0.94,0.98], fl:0.235, lp:2.8, th:100, kf:5.7, ks:'measured in obese and lean adults', vn:10.5, cl:0.6651, ka:0.2095, tau:12, tm:1.3, qtc:'low', d3:0, tdm:'not_useful', r:['cyp2c19','cyp3a','long'],
+   m:'Active metabolite desmethyldiazepam, half-life 36–200 hours and longer in obesity. Assess sedation, gait and cognition clinically.'},
+  {n:'Clonazepam', tier:2, f:0.34, fr:[0.10,0.78], fl:0.2, lp:2.4, th:35, kf:1.56, ks:'from log P', vn:180.4, cl:4.032, ka:1.277, tau:12, tm:2, qtc:'low', d3:0, tdm:'not_useful', r:['cyp3a']},
+  {n:'Alprazolam', tier:2, f:0.50, fr:[0.38,0.63], fl:0.175, lp:2.1, th:11, kf:0.76, ks:'measured in obese and lean adults', vn:44.98, cl:3.558, ka:1.496, tau:8, tm:1.5, qtc:'low', d3:0, tdm:'not_useful', r:['cyp3a']},
+  {n:'Lorazepam', tier:2, f:0.46, fr:[0.35,0.59], fl:0.175, lp:2.4, th:12, kf:1.1, ks:'measured in obese and lean adults', vn:75.05, cl:5.308, ka:1.067, tau:8, tm:2, qtc:'low', d3:0, tdm:'not_useful', r:['ugt']},
+  {n:'Risperidone', tier:2, f:0.61, fr:[0.23,0.97], fl:0.085, lp:3.1, th:20, kf:1.48, ks:'from log P', vn:55.48, cl:2.702, ka:1.488, tau:24, tm:1, qtc:'low', d3:0, tdm:'recommended', r:[],
+   m:'Active metabolite 9-hydroxyrisperidone (paliperidone). Reference ranges apply to parent plus metabolite.'},
+  {n:'Duloxetine', tier:1, f:0.07, fr:[0.02,0.27], fl:0.095, lp:4.0, th:12, kf:1.11, ks:'from log P', vn:802.9, cl:47.36, ka:0.3502, tau:24, tm:6, qtc:'low', d3:0, tdm:'recommended', r:['smoke'],
+   ev:'Bariatric series: dose-adjusted duloxetine was 35% lower at about one year.'},
+  {n:'Lamotrigine', tier:2, f:0.91, fr:[0.46,0.99], fl:0.095, lp:2.2, th:29, kf:3.81, ks:'from log P', vn:21.69, cl:1.949, ka:0.3053, tau:12, tm:2, qtc:'low', d3:0, tdm:'recommended', r:['er','ugt'],
+   ev:'Conference case series: levels of extended-release lamotrigine rose two- to three-fold within days to weeks of starting tirzepatide or semaglutide, with no weight change. Lamotrigine also rose during diet-induced weight loss in the bariatric series.'},
+  {n:'Lithium', tier:3, f:0.14, fr:[0.10,0.19], fl:0.015, lp:null, th:24, kf:0.152, ks:'from tissue water', vn:53.8, cl:1.618, ka:2.172, tau:12, tm:2, qtc:'low', d3:0, tdm:'strongly_recommended', r:['renal'],
+   ev:'Published case reports: lithium rose from about 0.9–1.0 to 1.7–1.8 mmol/L after semaglutide or tirzepatide was started or switched — in one case four days after the first tirzepatide dose with unchanged creatinine, in others after two to three months.'},
+  {n:'Paliperidone', tier:3, f:0.20, fr:[0.05,0.56], fl:0.07, lp:1.8, th:23, kf:0.819, ks:'from log P', vn:198.1, cl:6.336, ka:0.05876, tau:24, tm:24, qtc:'low', d3:0, tdm:'recommended', r:['renal']},
+];
+const TIERS = {1:'Tier 1 — high lipophilicity (log P > 3.5)', 2:'Tier 2 — intermediate (log P 2.0–3.5)', 3:'Tier 3 — low (log P < 2.0)'};
+const TDM = {
+  strongly_recommended:'Drug level strongly recommended (AGNP level 1) — established reference range',
+  recommended:'Drug level recommended (AGNP level 2) — reference range available',
+  limited:'Drug level useful in specific situations (AGNP level 3) — orientation range only; clinical assessment leads',
+  provisional:'Limited evidence for a reference range (AGNP level 3) — compare with the patient\'s own baseline',
+  not_useful:'Drug level rarely needed (AGNP level 3–4) — assess sedation, gait and cognition'
 };
-
-const TDM_CATEGORIES = {
-  'strongly_recommended':{label:'TDM strongly recommended',note:'Established therapeutic range; routine TDM improves outcomes and is the definitive individual measure during redistribution.'},
-  'recommended':{label:'TDM recommended',note:'Therapeutic range established (AGNP 2017). TDM useful during redistribution for concentration verification, even if not routine outside this context.'},
-  'limited':{label:'TDM of limited value',note:'AGNP 2017 gives only a broad orientation range; concentration-response for efficacy is weak. Useful during redistribution primarily to confirm a large concentration change has occurred; not a precise dose-titration target. Clinical assessment (including suicidality screen for sertraline and fluoxetine) remains the primary monitoring tool.'},
-  'provisional':{label:'TDM provisional — no validated range',note:'AGNP 2017 does not include a validated therapeutic reference range for cariprazine or its active metabolite DCAR. TDM during redistribution is exploratory: useful to document a concentration change from the patient\'s own baseline, but absolute concentration targets are not defined. DCAR assay may not be commercially available.'},
-  'not_useful':{label:'TDM not routinely useful',note:'Benzodiazepines have no clinically actionable TDM target for routine dose optimisation. Tolerance develops, concentration-response is weak for therapeutic effect, and dose titration is clinical. During redistribution, watch for excess sedation, confusion, and falls — treat clinically, not analytically. TDM only for forensic or compliance questions.'},
+const ROUTES = {
+  renal:{t:'e', h:'Kidney, fluid and sodium',
+    x:'Cleared by the kidney. Vomiting, diarrhoea, low fluid or sodium intake, NSAIDs, diuretics, ACE inhibitors or ARBs raise the level, and the filtration rate itself falls by roughly 10–25% as obesity-related hyperfiltration resolves. Check the level with creatinine and sodium at each dose step of the GLP-1 RA and after any gastrointestinal intolerance.'},
+  er:{t:'m', h:'Extended-release tablets and slower gastric emptying',
+    x:'Gastric emptying slows most after the first doses and after each dose increase of the GLP-1 RA. Absorption of extended-release tablets can become prolonged or erratic. Recheck a level within one to two weeks of starting or stepping up.'},
+  cyp2c19:{t:'m', h:'CYP2C19 — measured direction is DOWN',
+    x:'Partly cleared by CYP2C19. Its activity is about 2.7-fold lower in obesity and rose by about half within three weeks of a low-calorie diet. Exposure may fall, with loss of effect, rather than rise.'},
+  smoke:{t:'e', h:'Smoking and CYP1A2',
+    x:'Cleared largely by CYP1A2, which tobacco smoke induces. Stopping or cutting down raises the level substantially within one to two weeks. Whether GLP-1 RAs reduce smoking is unsettled: cohort studies suggest it, one randomised trial did not find fewer cigarettes smoked. Weight loss by itself did not change CYP1A2 activity. Ask about smoking and caffeine at every visit.'},
+  food:{t:'x', h:'Meal-dependent absorption — direction uncertain',
+    x:'Absorption needs a meal (lurasidone at least 350 kcal; ziprasidone about 500 kcal). Smaller meals would lower exposure, with a risk of relapse; slower gastric emptying may raise it. Neither has been studied.'},
+  cyp3a:{t:'x', h:'CYP3A4 — little or no change measured',
+    x:'Partly cleared by CYP3A4, whose activity is lower in obesity. It rose after bariatric surgery in one study, but midazolam clearance did not change after 11–13% diet-induced weight loss. If anything changes, exposure would fall.'},
+  ugt:{t:'x', h:'Glucuronidation — direction may be upward',
+    x:'Partly cleared by glucuronidation, which is increased in obesity and may fall with weight loss, raising exposure.'},
+  long:{t:'x', h:'Long effective half-life',
+    x:'Because the active moiety is eliminated slowly, the mass-balance model allows a small transient rise while tissue is shrinking, and any dose change takes weeks to show.'}
 };
+const EX = [
+  {d:'Cariprazine', a:'tirz15', u:'kg', w0:118, w1:92, h:170, wk:40, s:'F', age:44},
+  {d:'Sertraline',  a:'sema24', u:'kg', w0:104, w1:88.4, h:165, wk:60, s:'F', age:52},
+  {d:'Lithium',     a:'sema24', u:'kg', w0:96,  w1:84.5, h:178, wk:30, s:'M', age:58},
+  {d:'Lurasidone',  a:'tirz15', u:'kg', w0:110, w1:90, h:168, wk:48, s:'F', age:37}
+];
 
-const DRUG_PROPS = {
-  'Cariprazine':{qtc:'low',d3:true,tdm:'provisional',doses:[1.5,3,4.5,6]},
-  'Brexpiprazole':{qtc:'low',d3:true,tdm:'recommended',doses:[1,2,3,4]},
-  'Aripiprazole':{qtc:'low',d3:true,tdm:'recommended',doses:[5,10,15,20,30]},
-  'Haloperidol':{qtc:'high',d3:false,tdm:'strongly_recommended',doses:[0.5,1,2,5,10,20]},
-  'Chlorpromazine':{qtc:'high',d3:false,tdm:'strongly_recommended',doses:[25,50,100,200,400]},
-  'Fluphenazine':{qtc:'moderate',d3:false,tdm:'strongly_recommended',doses:[1,2.5,5,10]},
-  'Lurasidone':{qtc:'low',d3:false,tdm:'recommended',doses:[20,40,80,120]},
-  'Clozapine':{qtc:'moderate',d3:false,tdm:'strongly_recommended',doses:[12.5,25,50,100,200,300,400]},
-  'Olanzapine':{qtc:'moderate',d3:false,tdm:'strongly_recommended',doses:[2.5,5,10,15,20]},
-  'Quetiapine':{qtc:'moderate',d3:false,tdm:'recommended',doses:[25,50,100,200,300,400,600]},
-  'Ziprasidone':{qtc:'high',d3:false,tdm:'recommended',doses:[20,40,60,80]},
-  'Risperidone':{qtc:'low',d3:false,tdm:'recommended',doses:[0.25,0.5,1,2,3,4,6]},
-  'Paliperidone':{qtc:'low',d3:false,tdm:'recommended',doses:[1.5,3,6,9,12]},
-  'Sertraline':{qtc:'low',d3:false,tdm:'limited',doses:[25,50,100,150,200]},
-  'Amitriptyline':{qtc:'high',d3:false,tdm:'strongly_recommended',doses:[10,25,50,75,100,150]},
-  'Nortriptyline':{qtc:'moderate',d3:false,tdm:'strongly_recommended',doses:[10,25,50,75,100,150]},
-  'Fluoxetine':{qtc:'low',d3:false,tdm:'limited',doses:[10,20,40,60,80]},
-  'Paroxetine':{qtc:'low',d3:false,tdm:'recommended',doses:[10,20,30,40,50]},
-  'Citalopram':{qtc:'high',d3:false,tdm:'recommended',doses:[10,20,30,40]},
-  'Venlafaxine':{qtc:'moderate',d3:false,tdm:'recommended',doses:[37.5,75,150,225,300,375]},
-  'Escitalopram':{qtc:'moderate',d3:false,tdm:'recommended',doses:[5,10,15,20]},
-  'Duloxetine':{qtc:'low',d3:false,tdm:'limited',doses:[20,30,60,90,120]},
-  'Carbamazepine':{qtc:'low',d3:false,tdm:'strongly_recommended',doses:[100,200,400,600,800,1200]},
-  'Valproate':{qtc:'low',d3:false,tdm:'strongly_recommended',doses:[250,500,750,1000,1500,2000]},
-  'Lamotrigine':{qtc:'low',d3:false,tdm:'strongly_recommended',doses:[25,50,100,200,300,400]},
-  'Lithium':{qtc:'low',d3:false,tdm:'strongly_recommended',doses:[300,600,900,1200,1500,1800]},
-  'Diazepam':{qtc:'low',d3:false,tdm:'not_useful',doses:[2,5,10,20,40]},
-  'Clonazepam':{qtc:'low',d3:false,tdm:'not_useful',doses:[0.25,0.5,1,2,4]},
-  'Alprazolam':{qtc:'low',d3:false,tdm:'not_useful',doses:[0.25,0.5,1,2,4]},
-  'Lorazepam':{qtc:'low',d3:false,tdm:'not_useful',doses:[0.5,1,2,4,6]},
-};
-
-
-// ── drug chips + dose options ──────────────────────────────────────────────
-function updateDrugInfo(){
-  const sel = document.getElementById('dsel');
-  const chipsEl = document.getElementById('drug-chips');
-  const doseRow = document.getElementById('dose-row');
-  const doseSel = document.getElementById('dsdose');
-  if(!sel.value){
-    chipsEl.style.display='none';
-    doseRow.className='dose-row';
-    doseSel.innerHTML='<option value="">— skip (show % only) —</option>';
-    return;
-  }
-  const name = sel.value.split('|')[0].replace(' (parent)','');
-  const dp = DRUG_PROPS[name];
-  if(!dp){
-    chipsEl.style.display='none';
-    doseRow.className='dose-row';
-    return;
-  }
-  // QTc chip — always shown
-  const qtcLabels={high:'QTc risk: high',moderate:'QTc risk: moderate',low:'QTc risk: low'};
-  let chipHTML = `<span class="chip chip-qtc-${dp.qtc}">${qtcLabels[dp.qtc]}</span>`;
-  // D3 chip — always shown
-  chipHTML += dp.d3
-    ? `<span class="chip chip-d3-yes">D3-preferential</span>`
-    : `<span class="chip chip-d3-no">not D3-preferential</span>`;
-  // TDM actionability chip — always shown per drug
-  const tdmInfo = TDM_CATEGORIES[dp.tdm];
-  if(tdmInfo){
-    chipHTML += `<span class="chip chip-tdm-${dp.tdm}">${tdmInfo.label}</span>`;
-  }
-  chipsEl.innerHTML = chipHTML;
-  chipsEl.style.display='flex';
-  // Dose dropdown — populate with drug-specific doses
-  let opts = '<option value="">— skip (show % only) —</option>';
-  dp.doses.forEach(d => { opts += `<option value="${d}">${d} mg/day</option>`; });
-  doseSel.innerHTML = opts;
-  doseRow.className = 'dose-row show';
+// ───────── set-up ─────────
+const $ = id => document.getElementById(id);
+function init(){
+  let h = '<option value="">— select drug —</option>';
+  [1,2,3].forEach(t=>{
+    h += `<optgroup label="${TIERS[t]}">`;
+    DRUGS.filter(d=>d.tier===t).forEach(d=>{ h += `<option value="${d.n}">${d.n}</option>`; });
+    h += '</optgroup>';
+  });
+  $('dsel').innerHTML = h;
+  let a = '<option value="">— select agent —</option>', g='';
+  AGENTS.forEach(x=>{
+    if(x.g!==g){ if(g) a+='</optgroup>'; a+=`<optgroup label="${x.g}">`; g=x.g; }
+    a += `<option value="${x.k}">${x.n}</option>`;
+  });
+  a += '</optgroup>';
+  $('asel').innerHTML = a;
+  loadLog(); calc();
 }
-
-
-// ── weight converter — compute % loss from baseline and current absolute weights ──
-function calcWeightLoss(){
-  const base = parseFloat(document.getElementById('wbase').value);
-  const now  = parseFloat(document.getElementById('wnow').value);
-  const unit = document.getElementById('wunit').value;
-  const absEcho = document.getElementById('wabs-echo');
-  if(!base || !now || base<=0){
-    absEcho.textContent = '';
-    return;
-  }
-  if(now >= base){
-    absEcho.textContent = ' (no loss)';
-    return;
-  }
-  const pct = ((base - now) / base) * 100;
-  // Round to 0.5% precision, clamp to slider range
-  const pctR = Math.min(35, Math.max(0, Math.round(pct*2)/2));
-  const abs  = (base - now).toFixed(1);
-  // Push the computed % into BOTH the slider and the number input
-  const slider = document.getElementById('bwsl');
-  const numIn  = document.getElementById('bwn');
-  slider.value = pctR;
-  numIn.value  = pctR;
-  // Force the browser to re-render the slider thumb position.
-  // Simply setting .value doesn't always move the visual thumb.
-  slider.dispatchEvent(new Event('change', {bubbles:true}));
-  // Write absolute loss into the sub-note alongside % echo
-  absEcho.textContent = ` (≈ ${abs} ${unit} lost)`;
-  updateEstimates(pctR);
+function onDrug(){
+  const d = DRUGS.find(x=>x.n===$('dsel').value);
+  const c = $('drug-chips'), m = $('metab');
+  if(!d){ c.innerHTML=''; m.style.display='none'; calc(); return; }
+  let h = `<span class="chip t${d.tier}">${TIERS[d.tier].split(' — ')[0]}</span>`;
+  h += `<span class="chip">${d.lp==null?"no log P (ion)":"log P "+d.lp.toFixed(1)}</span><span class="chip">fat : plasma ≈ ${d.kf>=10?d.kf.toFixed(0):d.kf.toFixed(d.kf>=1?1:2)} (${d.ks})</span><span class="chip">share in fat ≈ ${d.f.toFixed(2)} (${d.fr[0].toFixed(2)}–${d.fr[1].toFixed(2)})</span>`;
+  h += `<span class="chip">half-life ≈ ${fmtHL(d.th)} · every ${d.tau} h</span>`;
+  h += `<span class="chip q-${d.qtc}">QTc risk: ${d.qtc}</span>`;
+  if(d.d3) h += '<span class="chip d3">D3-preferential</span>';
+  c.innerHTML = h;
+  if(d.m){ m.innerHTML = '<b>Active metabolite.</b> '+d.m; m.style.display='block'; } else m.style.display='none';
   calc();
 }
+function fh(x){ return x>=72 ? (x/24).toFixed(1)+' days' : x.toFixed(x<10?1:0)+' h'; }
+function fmtHL(h){ return h>=72 ? (h/24).toFixed(h>=240?0:1).replace(/\.0$/,'')+' days' : h+' h'; }
+function pct(x,dp){ if(!isFinite(x)) return '—'; const s=(x>=0?'+':'−')+Math.abs(x).toFixed(dp==null?1:dp)+'%'; return s; }
+function num(id){ const v=parseFloat($(id).value); return isFinite(v)?v:NaN; }
 
-function updateAgentInfo(){
-  const sel = document.getElementById('asel');
-  const info = document.getElementById('agent-info');
-  if(!sel.value){ info.className='agent-info'; return; }
-  const key = sel.value.split('|')[0];
-  const ag = AGENT_DATA[key];
-  if(!ag){ info.className='agent-info'; return; }
-  info.innerHTML = `<strong>${ag.name}</strong> &nbsp;·&nbsp; 
-    Fat conversion: ×${ag.fatF} &nbsp;·&nbsp; 
-    Lean fraction of WL: ${(ag.leanF*100).toFixed(0)}% &nbsp;·&nbsp;
-    Source: ${ag.src}<br>
-    <span style="color:var(--blue2)">${ag.note}</span>`;
-  info.className = 'agent-info show';
+// ───────── models ─────────
+const ADIP_REF=54, NONFAT_REF=55.5, LEAN_SCALE=0.92, QPK=65/54;   // kg adipose, kg outside adipose (70-kg adult), scale for a 105-kg adult, L/h of blood per kg adipose
+// steady state for: gut -> body without fat <-> fat, a dose every tau hours (closed form)
+function css2(V1,Cf,Q,CL,ka,tau){
+  const k10=CL/V1, k12=Q/V1, k21=Q/Cf, s=k10+k12+k21, rt=Math.sqrt(Math.max(s*s-4*k10*k21,0)), al=(s+rt)/2, be=(s-rt)/2;
+  if(Math.abs(ka-al)<1e-6*al || Math.abs(ka-be)<1e-6*be) ka*=1.0001;
+  const co=[[(k21-al)/((ka-al)*(be-al)),al],[(k21-be)/((ka-be)*(al-be)),be],[(k21-ka)/((al-ka)*(be-ka)),ka]];
+  const n=1440, cs=new Array(n+1); let peak=-Infinity, last=0;
+  for(let i=0;i<=n;i++){ const t=tau*i/n; let c=0; for(const q of co) c+=q[0]*Math.exp(-q[1]*t)/(1-Math.exp(-q[1]*tau)); c*=ka/V1; cs[i]=c; if(c>peak) peak=c; last=c; }
+  return {peak, trough:last, hl:Math.log(2)/be, cs};
 }
-
-function syncBW(v){
-  document.getElementById('bwn').value = v;
-  updateEstimates(v);
-  // If user drags the slider manually, clear the absolute-weight echo
-  // because it no longer reflects the current %
-  document.getElementById('wabs-echo').textContent = '';
-}
-function syncBW2(v){
-  v = Math.min(35,Math.max(0,+v||0));
-  document.getElementById('bwsl').value = v;
-  updateEstimates(v);
-  document.getElementById('wabs-echo').textContent = '';
-}
-function updateEstimates(bw){
-  // bw-echo always reflects the current slider value
-  document.getElementById('bw-echo').textContent = `${(+bw).toFixed(1)}% body weight lost`;
-  const sel = document.getElementById('asel');
-  const massDetail = document.getElementById('mass-detail');
-  const leanSrc = document.getElementById('lean-src');
-  if(!sel.value){
-    massDetail.innerHTML = `<em>Select a GLP-1 RA agent above to see expected fat and lean mass change</em>`;
-    massDetail.style.color = 'var(--text3)';
-    leanSrc.textContent = '';
-    return;
-  }
-  const parts = sel.value.split('|');
-  const fatF = +parts[1], leanF = +parts[2];
-  const key = parts[0];
-  const ag = AGENT_DATA[key];
-  const fatLoss = bw * fatF;
-  const leanLossPctBW = bw * leanF;
-  const leanLossPctLBM = leanLossPctBW / LBM_FRAC;
-  massDetail.innerHTML = `Fat mass lost: <strong style="color:var(--text)">${fatLoss.toFixed(1)}%</strong> &nbsp;|&nbsp; Lean mass lost: <strong style="color:var(--text)">${leanLossPctLBM.toFixed(1)}%</strong> of lean mass`;
-  massDetail.style.color = 'var(--text2)';
-  massDetail.style.fontStyle = 'normal';
-  leanSrc.textContent = ag ? ` (${ag.src})` : '';
+function models(d, ag, w0, w1, wk, f0, f1, kgf, tauSel){
+  const bw = (w0-w1)/w0;
+  let dFat, dLean, measured=false;
+  if(isFinite(f0)&&isFinite(f1)&&f0>0&&f1>=0&&f0<w0&&f1<w1){
+    dFat = (f0-f1)/f0; dLean = ((w0-f0)-(w1-f1))/(w0-f0); measured=true;
+  } else { dFat = bw*ag.fatF; dLean = bw*ag.leanF/LBM_FRAC; }
+  dFat = Math.max(-0.5, Math.min(0.95,dFat)); dLean = Math.max(-0.5, Math.min(0.6,dLean));
+  const inv = x => (x<1 ? (1/(1-x)-1)*100 : NaN);
+  const A  = (w0/w1-1)*100;                 // by weight (= by BMI)
+  const A2 = (Math.sqrt(w0/w1)-1)*100;      // by BSA (Mosteller)
+  // volumes before weight loss, in litres: fat = kf x adipose mass; outside fat scaled to the tissue outside fat
+  let adip = ADIP_REF, vnf = d.vn*LEAN_SCALE;
+  if(measured){ adip = f0*(kgf||1)/0.85; vnf = d.vn*Math.max(5, w0*(kgf||1)-adip)/NONFAT_REF; }
+  const vf = d.kf*adip, f = vf/(vf+vnf);    // share of the drug in fat
+  const Bf = inv(f*dFat);                   // lipophilicity hypothesis: level follows the volume lost from fat
+  const dV = f*dFat + (1-f)*dLean;          // fractional volume lost (fat + lean)
+  const Bfl= inv(dV);
+  const tau = tauSel>0 ? tauSel : d.tau;
+  const s0 = css2(vnf, vf, QPK*adip, d.cl, d.ka, tau);
+  const s1 = css2(vnf*(1-dLean), vf*(1-dFat), QPK*adip*(1-dFat), d.cl, d.ka, tau);
+  const k  = Math.log(2)/(s0.hl/24);        // per day
+  const T  = Math.max(7, wk*7);
+  const C  = inv(dV/(k*T));                 // transient while the volume shrinks; average at stable weight is unchanged
+  return {bw:bw*100, dFat:dFat*100, dLean:dLean*100, measured, A, A2, Bf, Bfl, C, dV:dV*100, f, tau,
+          hl0:s0.hl, hl1:s1.hl, hl:(s1.hl/s0.hl-1)*100, peak:(s1.peak/s0.peak-1)*100, trough:(s1.trough/s0.trough-1)*100, swing0:s0.peak/s0.trough, swing1:s1.peak/s1.trough,
+          // level over one dosing interval as a percentage of the average level (dose rate ÷ clearance), every 4th point
+          cv0:s0.cs.filter((_,i)=>i%4===0).map(c=>c*d.cl*tau*100), cv1:s1.cs.filter((_,i)=>i%4===0).map(c=>c*d.cl*tau*100)};
 }
 
-// ── core formula ───────────────────────────────────────────────────────────
-function pctCss(f_fat, fatLossPct, leanLossPct){
-  // Full corrected formula including lean mass correction
-  // f_lean = 1 - f_fat
-  const f_lean = 1 - f_fat;
-  const denom = 1 - (f_fat * fatLossPct/100) - (f_lean * leanLossPct/100);
-  if(denom <= 0) return 999; // protective
-  return (1/denom - 1)*100;
-}
-function pctCssFatOnly(f_fat, fatLossPct){
-  // Fat-only model (v1) for comparison delta
-  const denom = 1 - f_fat * fatLossPct/100;
-  if(denom <= 0) return 999;
-  return (1/denom - 1)*100;
-}
-
-// ── flags ──────────────────────────────────────────────────────────────────
-const FLAGS = {
-  dcar:{ badge:'b-dcar', label:'DCAR',
-    txt:'Active metabolite DCAR (t½ 1–3 wk): TDM must include both parent and DCAR. Peak concentration excess may lag weeks to months behind fat-loss nadir — monitoring must continue beyond active weight-loss phase.' },
-  d3:{  badge:'b-d3',  label:'D3-selective',
-    txt:'D3-preferential agent: psychological akathisia (inner restlessness, dysphoria, tension) may predominate with absent motor signs. Use BARS subjective subscale (items 2–4) as primary screen. BARS subjective ≥2 = TDM trigger even if motor item = 0.' },
-  qtc:{ badge:'b-qtc', label:'QTc risk',
-    txt:'QTc-prolonging drug: ECG at baseline, after ≥10% BW loss, and before any dose reduction. Non-linear arrhythmia risk above therapeutic range.' },
-  cyp:{ badge:'b-cyp', label:'CYP1A2',
-    txt:'CYP1A2 substrate: weight-loss–driven enzyme induction may partially attenuate concentration increase. Effect is smoking-dependent — do not assume offset without TDM confirmation.' },
-  tdm:{ badge:'b-tdm', label:'Monthly TDM',
-    txt:'Clozapine: monthly TDM is mandatory under standard REMS. GLP-1 PKR monitoring is additive to — not a substitute for — standard clozapine monitoring.' },
-  lag:{ badge:'b-lag', label:'Long t½',
-    txt:'Long active half-life (aripiprazole 75–146 h; norfluoxetine up to 16 d): concentration overshoot may peak 4–6 weeks after maximum fat-loss rate. With tirzepatide\'s faster trajectory, this window is more compressed — early baseline TDM is especially important.' },
+// ───────── body size ─────────
+const SIZE = {
+  bmi:(w,h)=>w/Math.pow(h/100,2),
+  bsa:(w,h)=>Math.sqrt(h*w/3600),                                            // Mosteller 1987, m²
+  lbw:(w,h,s)=>{ const b=w/Math.pow(h/100,2); return s==='M' ? 9270*w/(6680+216*b) : 9270*w/(8780+244*b); },   // Janmahasatian 2005, kg
+  tbw:(w,h,s,age)=> s==='M' ? 2.447-0.09516*age+0.1074*h+0.3362*w : -2.097+0.1069*h+0.2466*w,                   // Watson 1980, L
+  ecv:(w,h)=>0.02154*Math.pow(w,0.6469)*Math.pow(h,0.7236)                    // Bird 2003, L
 };
-
-function getLevel(css, tdmKey){
-  // When TDM is not useful (benzos) or limited (sertraline/fluoxetine/duloxetine),
-  // action text emphasises clinical monitoring instead of "TDM required"
-  const tdmUseful = !['not_useful','limited','provisional'].includes(tdmKey);
-  const mon = tdmUseful ? 'Obtain serum drug concentration and compare to baseline'
-                        : 'Rely on clinical assessment — TDM is not a reliable guide for this drug';
-  const actVerb = tdmUseful ? 'TDM-guided' : 'clinically guided';
-
-  if(css < 5)  return {c:'green', title:'Standard monitoring — no dose change indicated',
-    action: tdmUseful
-      ? 'Redistribution risk is low at this combination. Establish TDM baseline for Tier 1 drugs if not yet done. Reassess at every further 5% BW loss.'
-      : 'Redistribution risk is low at this combination. Continue standard clinical monitoring; reassess at every further 5% BW loss.'};
-  if(css < 10) return {c:'yellow', title: tdmUseful ? 'Enhanced monitoring — obtain TDM' : 'Enhanced clinical monitoring',
-    action: mon + '. BARS for antipsychotic users. ' + (tdmUseful ? 'No dose change unless TDM confirms excess. ' : 'Watch for clinical signs of excess concentration. ') + 'Reassess at every further 5%.'};
-  if(css < 15) return {c:'orange', title: tdmUseful ? 'TDM + consider 10–15% dose reduction' : 'Consider 10–15% clinical dose reduction',
-    action: (tdmUseful
-      ? 'Obtain TDM where available to guide the decision. If concentration >20% above baseline or in upper 25% of therapeutic range → reduce dose ~10–15%.'
-      : 'Clinical assessment guides the decision. If new sedation, gait instability, cognitive slowing, or dependence escalation → reduce dose ~10–15%.') + ' Continue GLP-1 RA. BARS at every visit where applicable.'};
-  if(css < 20) return {c:'red', title: tdmUseful ? 'TDM + dose reduction likely indicated' : 'Dose reduction likely indicated',
-    action: `Dose reduction strongly supported. Reduce ~15–20% ${actVerb}. Do not attribute new neuropsychiatric symptoms to the GLP-1 RA before ${tdmUseful?'TDM':'clinical assessment'}. Continue GLP-1 RA.`};
-  return {c:'red', title: tdmUseful ? 'TDM + dose reduction strongly indicated' : 'Dose reduction strongly indicated',
-    action: `Concentration excess likely clinically significant. Reduce ~20–27% ${actVerb}. Consider halving dose and retitrating after weight stabilisation. See drug-specific risk alerts below for ECG and akathisia screening requirements.`};
-}
-
-function getRisks(name, tier, flags, css){
-  const items=[];
-  const baseName = name.replace(' (parent)','');
-  const dp = DRUG_PROPS[baseName] || {};
-  const isAP=['Haloperidol','Chlorpromazine','Fluphenazine','Aripiprazole',
-    'Brexpiprazole','Cariprazine','Lurasidone','Clozapine','Olanzapine','Quetiapine','Ziprasidone','Risperidone','Paliperidone'].some(n=>baseName===n);
-  // D3 risk — triggered directly by drug property, not user interpretation
-  if(dp.d3){
-    items.push({d:'dp',t:`${baseName} is D3-preferential. Concentration excess produces predominantly psychological akathisia — inner restlessness, dysphoria, inner tension — with absent or minimal motor signs. BARS subjective subscale (items 2–4) is the primary screening instrument. BARS subjective ≥2 with motor = 0 = TDM trigger.`});
-  } else if(isAP && css>=10){
-    items.push({d:'dr',t:`${baseName} is not D3-preferential: concentration excess is expected to produce classical motor akathisia detectable by BARS objective (item 1). Screen at every visit.`});
+function sizeRows(w0k, w1k, h, s, age){
+  const rows=[['Weight (kg)', w0k, w1k, 1]];
+  if(h>0){
+    rows.push(['BMI (kg/m²)', SIZE.bmi(w0k,h), SIZE.bmi(w1k,h), 1]);
+    rows.push(['Body surface area, Mosteller (m²)', SIZE.bsa(w0k,h), SIZE.bsa(w1k,h), 2]);
+    if(s) rows.push(['Lean body weight, estimated (kg)', SIZE.lbw(w0k,h,s), SIZE.lbw(w1k,h,s), 1]);
+    if(s==='F' || (s==='M' && age>0)) rows.push(['Total body water, estimated (L)', SIZE.tbw(w0k,h,s,age), SIZE.tbw(w1k,h,s,age), 1]);
+    rows.push(['Extracellular fluid, estimated (L)', SIZE.ecv(w0k,h), SIZE.ecv(w1k,h), 1]);
   }
-  // QTc risk — triggered directly by drug property with graded messaging
-  if(dp.qtc==='high'){
-    items.push({d:'dr',t:`${baseName} carries known TdP risk (CredibleMeds classification). Mandatory ECG at baseline, after ≥10% BW loss, and before any dose change. Patients near QTc 450 ms baseline may cross the threshold at this concentration increase.`});
-  } else if(dp.qtc==='moderate'){
-    items.push({d:'da',t:`${baseName} carries conditional QTc prolongation risk (concentration-dependent). ECG at baseline and after ≥10% BW loss is recommended. Check for additive QTc risks (other QTc drugs, electrolyte disturbances, bradycardia).`});
-  } else if(dp.qtc==='low' && isAP){
-    items.push({d:'dg',t:`${baseName} has no published TdP signal at therapeutic concentrations. ECG at baseline is reasonable but not mandated solely on cardiac grounds.`});
-  }
-  // Serotonergic
-  if(['Sertraline','Fluoxetine','Paroxetine','Citalopram','Escitalopram','Venlafaxine','Duloxetine'].some(n=>baseName===n))
-    items.push({d:'da',t:'Serotonergic activation: concentration excess may produce insomnia, agitation, tremor. Pharmacodynamically equivalent to dose escalation — reassess suicidality risk at every TDM visit.'});
-  // Metabolic
-  if(baseName==='Clozapine'||baseName==='Olanzapine')
-    items.push({d:'da',t:`${baseName} rising exposure may attenuate the metabolic benefits of GLP-1 RA therapy and worsen insulin resistance.`});
-  // Overall severity
-  if(css>=15)
-    items.push({d:'dr',t:'At this concentration level sedation, EPS, and clinical toxicity are meaningful risks. Treat new neuropsychiatric symptoms as redistribution until TDM proves otherwise.'});
-  if(!items.length)
-    items.push({d:'dg',t:'Standard class-specific toxicity monitoring. Low redistribution risk at this combination. Reassess at next 5% BW increment.'});
-  return items;
+  return rows;
 }
+const lossTxt = x => x>=0 ? 'lost <b>'+x.toFixed(1)+'%</b>' : 'gained <b>'+Math.abs(x).toFixed(1)+'%</b>';
 
-// ── main calculation ───────────────────────────────────────────────────────
+// ───────── render ─────────
+let LAST=null;
+// ───────── analysis C in detail: level over one dosing interval ─────────
+let CV = null;
+function niceStep(span, n){ const raw=span/n, p=Math.pow(10,Math.floor(Math.log10(raw))), m=raw/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function sg(x, dp){ return (x>=0?'+':'−') + Math.abs(x).toFixed(dp==null?1:dp) + '%'; }
+function curveBlock(M, d){
+  const host = document.getElementById('result');
+  const W = Math.max(292, Math.min(860, (host.clientWidth||640) - 30));
+  const L=40, Rm=14, T=18, H1=176, G=40, H2=76, B=34, H=T+H1+G+H2+B, pw=W-L-Rm;
+  const a=M.cv0, b=M.cv1, n=a.length-1, tau=M.tau;
+  const X = i => L + pw*i/n;
+  let lo=Math.min(Math.min(...a),Math.min(...b)), hi=Math.max(Math.max(...a),Math.max(...b));
+  if(hi-lo<40){ const mid=(hi+lo)/2; lo=mid-20; hi=mid+20; }
+  const pad=0.10*(hi-lo), st=niceStep(hi-lo+2*pad,5);
+  lo=Math.max(0,Math.floor((lo-pad)/st)*st); hi=Math.ceil((hi+pad)/st)*st;
+  const Y = v => T + H1*(1-(v-lo)/(hi-lo));
+  const df = a.map((v,i)=>(b[i]/v-1)*100);
+  let dm = Math.max(5, Math.max(...df.map(Math.abs))); const ds = niceStep(dm,2); dm = Math.ceil(dm/ds)*ds;
+  const T2=T+H1+G, Y2 = v => T2 + H2*(1-(v+dm)/(2*dm));
+  const path = (arr,fy) => arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+fy(v).toFixed(1)).join('');
+  const ia = a.indexOf(Math.max(...a)), ib = b.indexOf(Math.max(...b));
+  let g = '';
+  for(let v=lo; v<=hi+1e-9; v+=st) g += `<line x1="${L}" x2="${W-Rm}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" style="stroke:var(--border)" stroke-width="1"/><text x="${L-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${Math.round(v)}</text>`;
+  for(const v of [-dm,0,dm]) g += `<line x1="${L}" x2="${W-Rm}" y1="${Y2(v).toFixed(1)}" y2="${Y2(v).toFixed(1)}" style="stroke:${v===0?'var(--text3)':'var(--border)'}" stroke-width="1"/><text x="${L-6}" y="${(Y2(v)+4).toFixed(1)}" text-anchor="end">${v===0?'0':(v>0?'+':'−')+Math.abs(v)}</text>`;
+  for(let k=0;k<=4;k++){ const t=tau*k/4, x=L+pw*k/4; g += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T2+H2}" y2="${T2+H2+4}" style="stroke:var(--text3)" stroke-width="1"/><text x="${x.toFixed(1)}" y="${T2+H2+16}" text-anchor="${k===0?'start':k===4?'end':'middle'}">${+t.toFixed(1)}</text>`; }
+  const pkx = X(ib), pky = Math.min(Y(a[ia]), Y(b[ib])) - 9, anc = pkx < L+70 ? 'start' : (pkx > W-Rm-70 ? 'end' : 'middle');
+  const try_ = Math.max(Y(a[n]), Y(b[n])) + 16;
+  const svg = `<svg id="cv-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Level of ${d.n} over one dosing interval of ${tau} hours, before and after weight loss, at stable weight. Peak ${sg(M.peak)}, trough ${sg(M.trough)}, average unchanged.">
+    <text x="${L}" y="11">level, % of the average level (average = 100)</text>
+    <text x="${L}" y="${T2-8}">after compared with before (%)</text>
+    ${g}
+    <path d="${path(a,Y)}" fill="none" style="stroke:var(--cvB)" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+    <path d="${path(b,Y)}" fill="none" style="stroke:var(--cvA)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${X(ia).toFixed(1)}" cy="${Y(a[ia]).toFixed(1)}" r="4" style="fill:var(--cvB);stroke:var(--card)" stroke-width="2"/>
+    <circle cx="${X(ib).toFixed(1)}" cy="${Y(b[ib]).toFixed(1)}" r="4" style="fill:var(--cvA);stroke:var(--card)" stroke-width="2"/>
+    <text class="lab" x="${pkx.toFixed(1)}" y="${pky.toFixed(1)}" text-anchor="${anc}">peak ${sg(M.peak)}</text>
+    <text class="lab" x="${W-Rm}" y="${Math.min(try_, T+H1-4).toFixed(1)}" text-anchor="end">trough ${sg(M.trough)}</text>
+    <path d="${path(df,Y2)}" fill="none" style="stroke:var(--cvA)" stroke-width="2" stroke-linejoin="round"/>
+    <text x="${L+pw/2}" y="${H-3}" text-anchor="middle">hours after the dose</text>
+    <g id="cv-hov" style="display:none">
+      <line id="cv-x" y1="${T}" y2="${T2+H2}" style="stroke:var(--text3)" stroke-width="1"/>
+      <circle id="cv-d0" r="4" style="fill:var(--cvB);stroke:var(--card)" stroke-width="2"/>
+      <circle id="cv-d1" r="4" style="fill:var(--cvA);stroke:var(--card)" stroke-width="2"/>
+      <circle id="cv-d2" r="4" style="fill:var(--cvA);stroke:var(--card)" stroke-width="2"/>
+    </g>
+    <rect x="${L}" y="${T}" width="${pw}" height="${T2+H2-T}" fill="transparent" onmousemove="cvHover(event)" onmouseleave="cvOut()" ontouchstart="cvHover(event)" ontouchmove="cvHover(event)"/>
+  </svg>`;
+  CV = {L, pw, n, tau, a, b, df, Y, Y2, W, name:d.n};
+  let rows = '';
+  for(let k=0;k<=8;k++){ const i=Math.round(n*k/8); rows += `<tr><td>${+(tau*k/8).toFixed(1)} h</td><td>${a[i].toFixed(1)}</td><td>${b[i].toFixed(1)}</td><td>${sg(df[i])}</td></tr>`; }
+  return `<div class="curve">
+    <h3>Analysis C in detail — ${d.n}, level over one dosing interval at stable weight</h3>
+    <div class="sub-note" style="margin-top:0">Same dose every ${tau} h, clearance unchanged. With a smaller store of the drug in fat the level rises a little higher after each dose and falls a little lower before the next; the average does not change. A model output, not validated against measured levels.</div>
+    <div class="cv-keys">
+      <span class="cv-key"><svg width="30" height="8" aria-hidden="true"><line x1="1" x2="29" y1="4" y2="4" style="stroke:var(--cvB)" stroke-width="2" stroke-dasharray="6 4"/></svg>before weight loss</span>
+      <span class="cv-key"><svg width="30" height="8" aria-hidden="true"><line x1="1" x2="29" y1="4" y2="4" style="stroke:var(--cvA)" stroke-width="2"/></svg>after weight loss</span>
+    </div>
+    <div class="cv-read" id="cv-read">Point at the chart, or touch it, to read the values.</div>
+    ${svg}
+    <details><summary>Values as a table</summary><div class="tablewrap"><table class="cmp"><tr><th>Time after the dose</th><th>Before (average = 100)</th><th>After (average = 100)</th><th>After compared with before</th></tr>${rows}</table></div></details>
+  </div>`;
+}
+function cvHover(ev){
+  if(!CV) return;
+  const svg=document.getElementById('cv-svg'); if(!svg) return;
+  const r=svg.getBoundingClientRect(), p=(ev.touches&&ev.touches[0])||ev;
+  const x=(p.clientX-r.left)*CV.W/r.width;
+  const i=Math.max(0, Math.min(CV.n, Math.round((x-CV.L)/CV.pw*CV.n))), xi=CV.L+CV.pw*i/CV.n;
+  document.getElementById('cv-hov').style.display='';
+  const ln=document.getElementById('cv-x'); ln.setAttribute('x1',xi); ln.setAttribute('x2',xi);
+  const set=(id,y)=>{ const c=document.getElementById(id); c.setAttribute('cx',xi); c.setAttribute('cy',y); };
+  set('cv-d0',CV.Y(CV.a[i])); set('cv-d1',CV.Y(CV.b[i])); set('cv-d2',CV.Y2(CV.df[i]));
+  document.getElementById('cv-read').innerHTML = `<b>${+(CV.tau*i/CV.n).toFixed(1)} h</b> · before ${CV.a[i].toFixed(1)} · after ${CV.b[i].toFixed(1)} · <b>${sg(CV.df[i])}</b>`;
+}
+function cvOut(){ const h=document.getElementById('cv-hov'); if(h) h.style.display='none'; }
+let cvW=0, cvT=null;
+window.addEventListener('resize', ()=>{ clearTimeout(cvT); cvT=setTimeout(()=>{ const w=document.getElementById('result').clientWidth; if(CV && Math.abs(w-cvW)>8){ cvW=w; calc(); } }, 180); });
+
 function calc(){
-  const ds = document.getElementById('dsel');
-  const as = document.getElementById('asel');
-  const bw = +document.getElementById('bwsl').value;
-  const area = document.getElementById('result');
-  const dbox = document.getElementById('donot-box');
-
-  if(!ds.value||!as.value){
-    area.innerHTML='<div class="placeholder"><span>⬡</span>Select drug, agent, and weight loss above</div>';
-    dbox.style.display='none';
-    return;
+  const d = DRUGS.find(x=>x.n===$('dsel').value);
+  const ag = AGENTS.find(x=>x.k===$('asel').value);
+  $('agent-info').textContent = ag ? `Average split of weight loss used when body composition is not measured: fat factor ×${ag.fatF}, lean share ${Math.round(ag.leanF*100)}% — ${ag.src}.` : '';
+  const u=$('wunit').value, w0=num('w0'), w1=num('w1'), hcm=num('hcm'), wk=num('wk')||52, sex=$('sex').value, age=num('age');
+  const kg = v => u==='lb' ? v*0.45359237 : v;
+  const R=$('result');
+  let echo='';
+  if(w0>0&&w1>0){
+    const p=(w0-w1)/w0*100;
+    echo = `<strong>${p>=0?p.toFixed(1)+'% of body weight lost':Math.abs(p).toFixed(1)+'% of body weight gained'}</strong> (${Math.abs(w0-w1).toFixed(1)} ${u})`;
+    if(hcm>0){ const b0=SIZE.bmi(kg(w0),hcm), b1=SIZE.bmi(kg(w1),hcm), s0=SIZE.bsa(kg(w0),hcm), s1=SIZE.bsa(kg(w1),hcm); echo += ` &nbsp;·&nbsp; BMI ${b0.toFixed(1)} → ${b1.toFixed(1)} &nbsp;·&nbsp; body surface area ${s0.toFixed(2)} → ${s1.toFixed(2)} m² (${pct((s1/s0-1)*100)})`; }
   }
-
-  const [name,tier,fStr,flagStr] = ds.value.split('|');
-  const aParts = as.value.split('|');
-  const agKey=aParts[0], fatF=+aParts[1], leanF=+aParts[2];
-  const ag = AGENT_DATA[agKey];
-  const f_fat = +fStr;
-  const f_lean = 1 - f_fat;
-
-  const fatLoss = bw * fatF;
-  const leanLossBW = bw * leanF;
-  const leanLossLBM = leanLossBW / LBM_FRAC;
-
-  const css_full = pctCss(f_fat, fatLoss, leanLossLBM);
-  const css_fat  = pctCssFatOnly(f_fat, fatLoss);
-  const css_lean_delta = css_full - css_fat;
-  const dr = css_full/(100+css_full)*100;
-
-  // TDM actionability note — drives whether TDM is recommended/useful for this drug
-  const baseName0 = name.replace(' (parent)','');
-  const dpForTDM = DRUG_PROPS[baseName0] || {};
-  const tdmCat = TDM_CATEGORIES[dpForTDM.tdm];
-  let tdmNoteHTML = '';
-  if(tdmCat){
-    const isCritical = ['limited','provisional','not_useful'].includes(dpForTDM.tdm);
-    const noteClass = isCritical ? 'tdm-note critical' : 'tdm-note';
-    const icon = isCritical ? '⚠' : 'ℹ';
-    tdmNoteHTML = `<div class="${noteClass}">
-      <strong>${icon} ${tdmCat.label}.</strong> ${tdmCat.note}
-    </div>`;
+  $('echo').innerHTML = echo;
+  if(!d||!ag||!(w0>0)||!(w1>0)){
+    R.innerHTML='<div class="placeholder">Select a drug and an agent, then enter the two weights.</div>';
+    $('donot').style.display='none'; $('logbox').style.display='none'; LAST=null; return;
   }
-
-  const {c,title,action} = getLevel(css_full, dpForTDM.tdm);
-  const flags = (flagStr||'').split(',').filter(Boolean);
-  const tColor = tier==='1'?'var(--red)':tier==='2'?'var(--orange)':'var(--green)';
-  const tLabel = tier==='1'?'Tier 1 — High':tier==='2'?'Tier 2 — Moderate':'Tier 3 — Low';
-
-  let badgesHTML = flags.map(k=>FLAGS[k]?`<span class="badge ${FLAGS[k].badge}">${FLAGS[k].label}</span>`:'').join('');
-  let flagHTML='';
-  if(flags.length){
-    flagHTML='<h2>Drug-specific flags</h2><ul class="fl">';
-    flags.forEach(k=>{const fi=FLAGS[k];if(fi)flagHTML+=`<li><span class="dot dp"></span><span>${fi.txt}</span></li>`;});
-    flagHTML+='</ul>';
+  const noLoss = w1>=w0;
+  const f0=num('f0'), f1=num('f1');
+  const M = models(d, ag, w0, w1, wk, f0, f1, (u==='lb'?0.45359237:1), +$('tausel').value);
+  const ctl = DRUGS.find(x=>x.n==='Paliperidone');
+  const Mc = models(ctl, ag, w0, w1, wk, f0, f1, (u==='lb'?0.45359237:1), 0);
+  // observed
+  const c0=num('c0'), c1=num('c1'), d0=num('d0'), d1=num('d1');
+  let obs=NaN;
+  if(c0>0&&c1>0){ const r0 = d0>0? c0/d0 : c0, r1 = d1>0? c1/d1 : c1; if((d0>0)===(d1>0)) obs=(r1/r0-1)*100; }
+  const preds = [['A · surface area',M.A2,'var(--mA)'],['A · weight / BMI',M.A,'var(--mA1)'],['B · lipophilicity (share in fat)',M.Bf,'var(--mB)'],['B · fat + lean',M.Bfl,'var(--mB2)'],['C · mass balance',M.C,'var(--mC)']];
+  const span = Math.max(5, ...preds.map(p=>Math.abs(p[1])), isFinite(obs)?Math.abs(obs):0)*1.08;
+  let bars = preds.map(p=>`<div class="bar-row"><div>${p[0]}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0.6,Math.abs(p[1])/span*100)}%;background:${p[2]}"></div></div><div class="bar-val">${pct(p[1])}</div></div>`).join('');
+  let obsHTML='';
+  if(isFinite(obs)){
+    bars += `<div class="bar-row"><div><b style="color:var(--mO)">Measured</b></div><div class="bar-track"><div class="bar-fill" style="width:${Math.max(0.6,Math.abs(obs)/span*100)}%;background:var(--mO)"></div></div><div class="bar-val" style="color:var(--mO)">${pct(obs)}</div></div>`;
+    const theta = (w1!==w0 && obs>-100) ? Math.log(1+obs/100)/Math.log(w0/w1) : NaN;
+    const best = preds.slice().sort((a,b)=>Math.abs(a[1]-obs)-Math.abs(b[1]-obs))[0];
+    obsHTML = `<div class="obs"><b>Measured change in level ÷ dose: ${pct(obs)}.</b> Closest prediction: ${best[0]} (${pct(best[1])}; off by ${Math.abs(best[1]-obs).toFixed(1)} points). ${isFinite(theta)?'Observed exponent θ = '+theta.toFixed(2)+' (0: no change with weight; 0.5: scales with surface area; 1: scales with weight or BMI; above 1: fat-specific). ':''}One patient cannot decide between models — assay variability alone is often 10–20% — but pooled cases can. Save the case to the log below.</div>`;
   }
-  const rItems=getRisks(name,tier,flags,css_full);
-  let rHTML='<h2>Clinical risk alerts</h2><ul class="ri">';
-  rItems.forEach(({d,t})=>{rHTML+=`<li><span class="dot ${d}"></span><span>${t}</span></li>`;});
-  rHTML+='</ul>';
+  const spread = Math.max(M.A,M.A2,M.Bf,M.Bfl,M.C)-Math.min(M.A,M.A2,M.Bf,M.Bfl,M.C);
+  const w0k=kg(w0), w1k=kg(w1);
+  const szRows = sizeRows(w0k,w1k,hcm,sex,age).map(r=>`<tr><td>${r[0]}</td><td>${r[1].toFixed(r[3])}</td><td>${r[2].toFixed(r[3])}</td><td>${pct((r[2]/r[1]-1)*100)}</td></tr>`).join('');
+  const compSrc = M.measured ? 'measured body composition' : `average for ${ag.n.split(' (')[0]}`;
+  // other routes
+  let routes = d.r.map(k=>{ const r=ROUTES[k]; return `<li><span class="dot ${r.t}"></span><span><b>${r.h}</b><span class="tag ${r.t}">${r.t==='e'?'established mechanism':(r.t==='m'?'measured':'exploratory')}</span><br>${r.x}</span></li>`; }).join('');
+  if(!routes) routes = '<li><span class="dot"></span><span>No drug-specific route flagged beyond those that apply to every drug: adherence and restarts, interacting co-medication, and a clearance that may drift down as lean mass and liver size fall.</span></li>';
+  // clinical checks
+  const isAP = ['Cariprazine','Haloperidol','Chlorpromazine','Fluphenazine','Aripiprazole','Brexpiprazole','Lurasidone','Clozapine','Olanzapine','Quetiapine','Ziprasidone','Risperidone','Paliperidone'].includes(d.n);
+  const isSER= ['Sertraline','Fluoxetine','Paroxetine','Citalopram','Escitalopram','Venlafaxine','Duloxetine'].includes(d.n);
+  let chk = '';
+  if(isAP) chk += `<li><span class="dot p"></span><span><b>Screen for akathisia at each contact during weight loss</b> — ask about inner restlessness, tension and an urge to move, not only visible movement${d.d3?'. With D3-preferential agents the inner, subjective form can occur with no motor signs':''}. Barnes Akathisia Rating Scale where available.</span></li>`;
+  if(isSER) chk += '<li><span class="dot p"></span><span><b>Ask about activation</b> — insomnia, agitation, tremor — and reassess suicidal thoughts as you would after a dose increase.</span></li>';
+  chk += `<li><span class="dot"></span><span><b>${TDM[d.tdm]}.</b> ${['strongly_recommended','recommended'].includes(d.tdm)?'A level before the GLP-1 RA is started, or as early as possible, makes every later level interpretable.':''}</span></li>`;
+  if(d.qtc!=='low') chk += `<li><span class="dot r"></span><span><b>ECG.</b> QTc risk is ${d.qtc} for ${d.name||d.n}; vomiting, diarrhoea and low intake can lower potassium and magnesium. Repeat the ECG and electrolytes after gastrointestinal intolerance or if symptoms appear.</span></li>`;
+  chk += '<li><span class="dot"></span><span><b>If akathisia or restless legs appear,</b> also check ferritin and review intake; rule out a recent restart after missed doses.</span></li>';
 
-  const colors={green:'var(--green)',yellow:'#9A8000',orange:'var(--orange)',red:'var(--red)',gray:'var(--text2)'};
-  const drNote = dr>=5?`<div class="sn">Dose reduction target: ~${dr.toFixed(0)}% (TDM-guided)</div>`:'';
-
-  // Confirmation phrase tied to the drug's TDM actionability — calibrated per category
-  const confirmMap = {
-    'strongly_recommended': 'TDM is the definitive guide for dose adjustment; obtain serum concentration before changing dose where possible.',
-    'recommended':          'TDM is recommended to guide dose adjustment where available.',
-    'limited':              'Clinical assessment should guide dose change — TDM is of limited value for this drug (broad orientation range only).',
-    'provisional':          'Clinical assessment should guide dose change — no validated AGNP concentration target exists for this drug.',
-    'not_useful':           'Clinical assessment (sedation, gait, cognition, dependence) guides dose change — TDM is not routinely useful for this drug.',
-  };
-  const confirmPhrase = confirmMap[dpForTDM.tdm] || 'TDM recommended where available.';
-
-  // Dose target calculation — if user has specified current dose
-  const currentDose = +document.getElementById('dsdose').value;
-  let doseTargetHTML = '';
-  if(currentDose > 0 && dr >= 5){
-    const targetDose = currentDose * (1 - dr/100);
-    // Find the nearest available dose for this drug
-    const baseName2 = name.replace(' (parent)','');
-    const availableDoses = (DRUG_PROPS[baseName2] && DRUG_PROPS[baseName2].doses) || [];
-    let nearestDose = targetDose;
-    if(availableDoses.length){
-      nearestDose = availableDoses.reduce((best, d) =>
-        Math.abs(d - targetDose) < Math.abs(best - targetDose) ? d : best, availableDoses[0]);
-    }
-    doseTargetHTML = `<div class="dose-target">
-      <strong>Target dose estimate:</strong> ${targetDose.toFixed(1)} mg/day
-      ${availableDoses.length ? `&nbsp;&rarr; nearest commercial strength: <strong>${nearestDose} mg/day</strong>` : ''}
-      <div class="sn" style="margin-top:4px">From ${currentDose} mg/day × (1 − ${dr.toFixed(0)}%). ${confirmPhrase}</div>
-    </div>`;
-  }
-
-  // Lean correction display
-  const leanCard = css_lean_delta >= 0.5 ? `
-    <div class="card teal" style="text-align:center">
-      <div class="ct teal">Lean correction</div>
-      <div class="big" style="color:var(--teal);font-size:20px">+${css_lean_delta.toFixed(1)}%</div>
-      <div class="sn">added by sarcopenia<br>${(leanLossLBM).toFixed(1)}% lean mass lost</div>
-    </div>` : `
-    <div class="card" style="text-align:center">
-      <div class="ct gray">Lean correction</div>
-      <div class="big gray" style="font-size:20px">&lt;0.5%</div>
-      <div class="sn">minimal at this<br>weight loss level</div>
-    </div>`;
-
-  // Proactive TDM alert — two-layer logic:
-  //   Layer 1 (drug-specific): fires based on the drug's own clinical rationale,
-  //                             regardless of AGNP category. Cariprazine's DCAR
-  //                             tracking, lithium's hydration issue, clozapine's
-  //                             narrow TI all warrant proactive measurement even
-  //                             when the absolute AGNP target is provisional.
-  //   Layer 2 (generic): high-risk combinations (Tier 1 + ≥10% BW, or css≥15%)
-  //                       fire only when TDM is actionable enough to inform dose.
-  let proactiveHTML = '';
-  const bn = name.replace(' (parent)','');
-  const drugSpecificRationales = {
-    'Cariprazine':  'Active metabolite DCAR accumulates over weeks and peak exposure lags fat-loss nadir. Track parent + DCAR from the patient\'s own baseline every 5% BW decrement — even without a validated absolute AGNP target.',
-    'Clozapine':    'Narrow therapeutic index with seizure risk above 600 ng/mL. Monthly TDM (REMS) should capture the redistribution trajectory — add a visit-anchored measurement at ≥10% BW loss.',
-    'Lithium':      'Narrow therapeutic index; standard lithium level protocol continues. Redistribution risk is low, but GLP-1 RA–related changes in fluid and sodium balance can independently alter lithium — measure proactively.',
-    'Haloperidol':  'Established concentration–akathisia relationship plus known TdP risk: proactive TDM more informative than reactive confirmation, especially at ≥10% BW loss.',
-  };
-  const bwNumeric = +bw;
-  let rationale = null;
-  // Layer 1: drug-specific — always fires when the drug is in the map
-  if (drugSpecificRationales[bn]) {
-    rationale = drugSpecificRationales[bn];
-  }
-  // Layer 2: generic combo — only if Layer 1 didn't already set a rationale
-  if (!rationale) {
-    const tdmIsActionable = ['strongly_recommended','recommended'].includes(dpForTDM.tdm);
-    const highRiskCombo = tier==='1' && bwNumeric >= 10;
-    if (tdmIsActionable && (highRiskCombo || css_full >= 15)) {
-      rationale = highRiskCombo
-        ? 'Tier 1 drug with ≥10% body weight loss: proactive concentration measurement better informs management than waiting for symptoms to appear.'
-        : 'Predicted concentration increase is substantial (≥15%): proactive measurement clarifies whether dose adjustment is warranted.';
-    }
-  }
-  if (rationale) {
-    proactiveHTML = `<div class="proactive-alert">
-      <strong>⚑ Proactive TDM recommended</strong> — ${rationale}
-    </div>`;
-  }
-
-  area.innerHTML = `
-    <div class="formula-box">
-      <strong>Formula applied:</strong> %ΔCss = (1 / (1 − f<sub>fat</sub>·%Δfat/100 − f<sub>lean</sub>·%Δlean/100) − 1) × 100<br>
-      f<sub>fat</sub> = ${f_fat.toFixed(3)} &nbsp;·&nbsp; f<sub>lean</sub> = ${f_lean.toFixed(3)} &nbsp;·&nbsp;
-      Fat loss = ${fatLoss.toFixed(1)}% (×${fatF}) &nbsp;·&nbsp;
-      Lean loss = ${leanLossLBM.toFixed(1)}% of LBM (${(leanF*100).toFixed(0)}% of WL ÷ ${LBM_FRAC} LBM fraction) &nbsp;·&nbsp;
-      Agent: ${ag?ag.name:'—'} &nbsp;·&nbsp; Source: ${ag?ag.src:'—'}
+  R.innerHTML = `
+    <h2>Predicted change in drug level at an unchanged dose</h2>
+    <div class="models">
+      <div class="mcard a"><div class="k">Analysis A</div><div class="nm">Body size — surface area, non-specific</div>
+        <div class="big">${pct(M.A2)}</div>
+        <div class="sm">Baseline ÷ current body surface area (Mosteller). By weight or BMI instead: <b>${pct(M.A)}</b>. <b>The same for every drug.</b> What to expect if clearance simply tracked body size.</div></div>
+      <div class="mcard b"><div class="k">Analysis B</div><div class="nm">Lipophilicity hypothesis — fat-specific</div>
+        <div class="big">${pct(M.Bf)}</div>
+        <div class="sm">Fat mass ${lossTxt(M.dFat)} (${compSrc}) × share of the drug in fat, <b>${M.f.toFixed(2)}</b> (${d.lp==null?'body water':'log P '+d.lp.toFixed(1)}, protein binding and volume of distribution; fat partition ${d.ks}). With lean mass (${lossTxt(M.dLean)}) added: <b>${pct(M.Bfl)}</b>. What to expect if the level followed the volume.</div></div>
+      <div class="mcard c"><div class="k">Analysis C</div><div class="nm">Mass balance — clearance unchanged</div>
+        <div class="big">${pct(M.C, Math.abs(M.C)<1?2:1)}</div>
+        <div class="sm">Transient, while weight is changing over ${Math.round(wk)} weeks; <b>0% once weight is stable.</b> Half-life ${fh(M.hl0)} → ${fh(M.hl1)} (${pct(M.hl,0)}). Dose every ${M.tau} h: peak <b>${pct(M.peak)}</b>, trough <b>${pct(M.trough)}</b>, average unchanged.</div></div>
     </div>
-    <div class="g4">
-      <div class="card ${c}" style="text-align:center">
-        <div class="ct ${c}">Total ΔCss</div>
-        <div class="big ${c}">+${css_full.toFixed(1)}%</div>
-        ${drNote}
-      </div>
-      <div class="card" style="text-align:center">
-        <div class="ct gray">Fat-only ΔCss</div>
-        <div class="big gray" style="font-size:20px">+${css_fat.toFixed(1)}%</div>
-        <div class="sn">without lean correction</div>
-      </div>
-      ${leanCard}
-      <div class="card" style="text-align:center">
-        <div class="ct gray">Risk tier</div>
-        <div style="font-size:16px;font-weight:600;color:${tColor};margin:6px 0;line-height:1.3">${tLabel}</div>
-        <div class="sn">log P stratified</div>
-      </div>
-    </div>
-    ${tdmNoteHTML}
-    ${proactiveHTML}
-    <div class="action-card card ${c}" style="border-color:${colors[c]||'var(--border)'}">
-      <h3 style="color:${colors[c]||'var(--text)'}">⬡ ${title}</h3>
-      <p>${action}</p>
-      ${doseTargetHTML}
-      ${badgesHTML?`<div style="margin-top:8px">${badgesHTML}</div>`:''}
-    </div>
-    ${flagHTML}
-    ${rHTML}
-    <div class="fn">
-      Full formula: %ΔCss = (1/(1 − f_fat·%Δfat/100 − f_lean·%Δlean/100) − 1) × 100 &nbsp;|&nbsp;
-      Fat mass: %BW × agent-specific factor &nbsp;|&nbsp;
-      Lean mass: %BW × lean fraction of WL ÷ 0.50 (LBM fraction of BW, 120 kg reference) &nbsp;|&nbsp;
-      Tirzepatide lean fraction 25%, semaglutide lean fraction ~38% (Look et al. 2025; Wilding/King et al. 2021) &nbsp;|&nbsp;
-      QTc and D3-preferential status shown per drug from CredibleMeds and receptor affinity data &nbsp;|&nbsp;
-      ◆ Cariprazine parent only &nbsp;|&nbsp; † Lean-tissue paradox &nbsp;|&nbsp; ✦ CYP1A2 substrate &nbsp;|&nbsp;
-      All estimates assume constant clearance. TDM is the definitive individual measure.
-    </div>
+    <div class="bars">${bars}</div>
+    ${curveBlock(M, d)}
+    ${noLoss ? '<div class="note">Weight has not fallen between the two time points, so the predictions are zero or negative. The case can still be saved: patients with stable or rising weight, and patients not taking a GLP-1 RA, are the comparison cases a mediation analysis needs.</div>' : ''}
+    ${obsHTML}
+    <div class="note"><b>The predictions differ by ${spread.toFixed(0)} percentage points.</b> A assumes that clearance follows body size, measured by surface area or by weight; B assumes the level is inversely proportional to the drug's distribution volume. C applies conservation of mass: at steady state the average level is set by dose and clearance, so shrinking tissue changes the half-life and the peak-to-trough swing but hardly moves the average, unless the drug is eliminated over weeks to months. Which is right for patients on GLP-1 receptor agonists is an empirical question — that is what this tool is for.</div>
+
+    <h2>Body size, before and now</h2>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Measure</th><th>Baseline</th><th>Now</th><th>Change</th></tr>
+      ${szRows}
+    </table></div>
+    <div class="sub-note">${hcm>0 ? '' : 'Enter height to see BMI, body surface area and the fluid estimates. '}Within one adult, weight, BMI and surface area move in the same direction, and surface area changes by about half as much as weight; its change is close to the change in estimated lean body weight. Between patients, height separates the indices: at a given weight a taller patient has a lower BMI but a larger surface area and more body water.</div>
+
+    <h2>What separates the hypotheses: the gradient across drugs</h2>
+    <div class="tablewrap"><table class="cmp">
+      <tr><th>Same weight change, same agent</th><th>A · surface area</th><th>A · weight</th><th>B · lipophilicity</th><th>B · fat + lean</th><th>C · average</th><th>Half-life</th><th>Peak</th><th>Trough</th></tr>
+      <tr><td>${d.n} (${d.lp==null?'no log P':'log P '+d.lp.toFixed(1)}; share in fat ${M.f.toFixed(2)})</td><td>${pct(M.A2)}</td><td>${pct(M.A)}</td><td>${pct(M.Bf)}</td><td>${pct(M.Bfl)}</td><td>${pct(M.C,2)}</td><td>${pct(M.hl,0)}</td><td>${pct(M.peak)}</td><td>${pct(M.trough)}</td></tr>
+      <tr><td>Paliperidone (comparator; log P ${ctl.lp.toFixed(1)}; share in fat ${Mc.f.toFixed(2)})</td><td>${pct(Mc.A2)}</td><td>${pct(Mc.A)}</td><td>${pct(Mc.Bf)}</td><td>${pct(Mc.Bfl)}</td><td>${pct(Mc.C,2)}</td><td>${pct(Mc.hl,0)}</td><td>${pct(Mc.peak)}</td><td>${pct(Mc.trough)}</td></tr>
+      <tr><td><b>Difference between the two drugs</b></td><td>${(M.A2-Mc.A2).toFixed(1)}</td><td>${(M.A-Mc.A).toFixed(1)}</td><td><b>${(M.Bf-Mc.Bf).toFixed(1)}</b></td><td>${(M.Bfl-Mc.Bfl).toFixed(1)}</td><td>${(M.C-Mc.C).toFixed(2)}</td><td>${(M.hl-Mc.hl).toFixed(0)}</td><td>${(M.peak-Mc.peak).toFixed(1)}</td><td>${(M.trough-Mc.trough).toFixed(1)}</td></tr>
+    </table></div>
+    <div class="sub-note">Only analysis B predicts that a drug with a larger share in fat rises more than one with a smaller share at the same weight loss. Under mass balance the share in fat changes the half-life and the swing between peak and trough, not the average. In a cohort, that difference — the fat-specific effect after adjusting for the change in body size — is the test of the hypothesis.</div>
+
+    <h2>What has been measured so far</h2>
+    <div class="note">${d.ev ? '<b>'+d.n+'.</b> '+d.ev+'<br><br>' : ''}<b>Across drugs.</b> No study has measured psychotropic levels before and during GLP-1 RA treatment apart from one clozapine trial. In the one systematic series during weight loss (bariatric surgery with a pre-operative diet), the more lipophilic the drug, the more its level <b>fell</b> (correlation with log D −0.69), while hydrophilic, renally cleared drugs rose. Analysis B does not predict this pattern. The risk during weight loss may therefore be loss of effect for some drugs and toxicity for others.</div>
+
+    <h2>Other routes by which exposure can change — not in any of the three models</h2>
+    <ul class="li">${routes}</ul>
+
+    <h2>At the bedside, whatever the model says</h2>
+    <ul class="li">${chk}</ul>
   `;
-  dbox.style.display='block';
+  $('donot').style.display='block'; $('logbox').style.display='block';
+  const r2 = (x,dp) => isFinite(x) ? +x.toFixed(dp==null?2:dp) : '';
+  const hs = hcm>0;
+  const lean0 = hs&&sex ? SIZE.lbw(w0k,hcm,sex) : NaN, lean1 = hs&&sex ? SIZE.lbw(w1k,hcm,sex) : NaN;
+  const okT = hs && (sex==='F' || (sex==='M' && age>0));
+  const tb0 = okT ? SIZE.tbw(w0k,hcm,sex,age) : NaN, tb1 = okT ? SIZE.tbw(w1k,hcm,sex,age) : NaN;
+  LAST = {date:new Date().toISOString().slice(0,10), drug:d.n, tier:d.tier, logP:(d.lp==null?'':d.lp), f_fat_v8:d.fl, f_fat:+M.f.toFixed(3), kp_fat:d.kf, half_life_h:d.th, dose_interval_h:M.tau, routes:d.r.join('|'),
+    agent:ag.n, glp1: ag.k==='none'?0:1, weeks:Math.round(wk), sex:sex, age: age>0? Math.round(age):'', height_cm: hs? hcm:'', unit:u,
+    w0, w1, pct_bw:+M.bw.toFixed(2), bmi0: hs? r2(SIZE.bmi(w0k,hcm),1):'', bmi1: hs? r2(SIZE.bmi(w1k,hcm),1):'',
+    bsa0: hs? r2(SIZE.bsa(w0k,hcm),3):'', bsa1: hs? r2(SIZE.bsa(w1k,hcm),3):'', pct_bsa: r2((1-Math.sqrt(w1/w0))*100),
+    lbw0: r2(lean0,1), lbw1: r2(lean1,1), tbw0: r2(tb0,1), tbw1: r2(tb1,1),
+    ecv0: hs? r2(SIZE.ecv(w0k,hcm),1):'', ecv1: hs? r2(SIZE.ecv(w1k,hcm),1):'',
+    composition: M.measured?'measured':'estimated', pct_fat:+M.dFat.toFixed(2), pct_lean:+M.dLean.toFixed(2),
+    A_bsa:+M.A2.toFixed(2), A_weight:+M.A.toFixed(2), B_lipophilicity:+M.Bf.toFixed(2), B_fat_lean:+M.Bfl.toFixed(2), C:+M.C.toFixed(3), half_life_change:+M.hl.toFixed(1), peak_change:+M.peak.toFixed(2), trough_change:+M.trough.toFixed(2),
+    observed: isFinite(obs)? +obs.toFixed(2):'', theta: (isFinite(obs) && w1!==w0 && obs>-100)? +(Math.log(1+obs/100)/Math.log(w0/w1)).toFixed(2):'', symptom:$('sx').value, note:$('note').value.replace(/[\r\n,]+/g,' ')};
 }
+
+// ───────── examples and log ─────────
+function loadEx(i){
+  const e=EX[i]; $('dsel').value=e.d; $('asel').value=e.a; $('wunit').value=e.u;
+  $('w0').value=e.w0; $('w1').value=e.w1; $('hcm').value=e.h; $('wk').value=e.wk; $('sex').value=e.s||''; $('age').value=e.age||'';
+  ['f0','f1','c0','c1','d0','d1','note'].forEach(k=>$(k).value=''); $('sx').value='';
+  onDrug();
+}
+let LOG=[];
+function loadLog(){ try{ LOG = JSON.parse(localStorage.getItem('pkr_v14_log')||'[]'); }catch(e){ LOG=[]; } showCount(); }
+function persist(){ try{ localStorage.setItem('pkr_v14_log', JSON.stringify(LOG)); }catch(e){} showCount(); }
+function showCount(){ $('logcount').textContent = LOG.length ? LOG.length+' case'+(LOG.length>1?'s':'')+' in the log' : ''; }
+function saveRow(){ if(!LAST) return; calc(); LOG.push(LAST); persist(); }
+function clearLog(){ LOG=[]; persist(); }
+function dlCSV(){
+  if(!LOG.length) return;
+  const cols = Object.keys(LOG[0]);
+  const esc = v => { const s=String(v==null?'':v); return /[",\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
+  const csv = [cols.join(',')].concat(LOG.map(r=>cols.map(c=>esc(r[c])).join(','))).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='glp1_pkr_test_log.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+init();
 </script>
-
-<div class="sep"></div>
-<p class="citation">
-  GLP-1 PKR Framework &nbsp;·&nbsp; [Author et al., Translational Psychiatry, 2026 — in submission] &nbsp;·&nbsp;
-  v2.9 uses DEXA-anchored parameters: tirzepatide fat factor 1.59 (Look et al. 2025), lean 25%; semaglutide 2.4 mg fat factor 1.29 (Wilding/King et al. J Endocr Soc 2021; STEP 1 DXA substudy); semaglutide/liraglutide lean fraction ~38%. LBM fraction 0.50 (pooled SURMOUNT-1 / STEP 1 baseline). &nbsp;·&nbsp;
-  For clinical decision support only. Dose adjustments should be guided by TDM where AGNP 2017 provides a validated therapeutic range, and by clinical assessment where it does not.
-</p>
-
 </body>
 </html>
