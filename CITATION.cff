@@ -4,7 +4,6 @@ abstract: "Research and educational tool that sets three competing predictions o
 authors:
   - family-names: "Postolache"
     given-names: "Teodor T."
-    name-suffix: "MD"
     orcid: "https://orcid.org/0000-0001-6056-4244"
     affiliation: "University of Maryland School of Medicine"
     email: "tpostola@som.umaryland.edu"
